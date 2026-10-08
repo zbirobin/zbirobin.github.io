@@ -17,7 +17,7 @@ layout: single
 ### Reviewer for Conferences and Journals
 
 - **[NeurIPS (2025, 2026)](https://neurips.cc/Conferences/2026){:target="_blank"}**
-- **[ICLR (2026)](https://iclr.cc/Conferences/2026){:target="_blank"}**
+- **[ICLR (2026, 2027)](https://iclr.cc/Conferences/2026){:target="_blank"}**
 - **[ICML (2025)](https://icml.cc/Conferences/2025){:target="_blank"}**
 - **[Methods in Ecology and Evolution](https://besjournals.onlinelibrary.wiley.com/journal/2041210x){:target="_blank"}**
 - **[Ecological Informatics](https://www.journals.elsevier.com/ecological-informatics){:target="_blank"}**
@@ -27,7 +27,7 @@ layout: single
 
 ### Master’s Student Supervision at EPFL
 
-- **[Yann Savioz](https://www.linkedin.com/in/yann-savioz-404666263/){:target="_blank"}** (2025-2026) <br/> 
+- **[Yann Savioz](https://www.linkedin.com/in/yann-savioz-404666263/){:target="_blank"}** (2026) <br/> 
   - Master thesis: Efficient and Interpretable Shapley Value Analysis for Masked Species Distribution Modeling
    <br/>
 
@@ -61,7 +61,7 @@ Fall 2024 (TA), Fall 2020 (SA)
 Spring 2025 (TA), Spring 2024 (TA), Spring 2021 (SA), Spring 2020 (SA), Fall 2019 (SA)
 
 - **[Image Processing for Earth Observation (CS-540)](https://edu.epfl.ch/coursebook/en/image-processing-for-earth-observation-ENV-540){:target="_blank"}** <br/>
-Fall 2025 (TA)
+Fall 2026 (TA), Fall 2025 (TA)
 
 - **[Stochastic Models in Communication (COM-300)](https://edu.epfl.ch/coursebook/en/stochastic-models-in-communication-COM-300){:target="_blank"}** <br/>
 Fall 2020 (SA), Fall 2019 (SA)

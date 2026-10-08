@@ -127,7 +127,8 @@ Before starting my PhD, I completed a **Master's degree in Data Science** and a 
 
 ## News
 
-- **Jul 2026** — I submitted my PhD thesis, entitled *Deep Learning for Species Distribution Modeling: from Imperfect and Multimodal Data to Ecological Understanding*. My private defense is scheduled for **late August**, followed by my public defense in **October 2026**.
+- **Sep 2026** — I co-organized the [AI+Environment Summit](https://ai-environment-summit.com/){:target="_blank"} in Zürich 🦜
+- **Aug 2026** — I successfully defended my PhD thesis, entitled *Deep Learning for Species Distribution Modeling: from Imperfect and Multimodal Data to Ecological Understanding* 🎉 My public defense is scheduled for the 30th of October 2026 at EPFL (register [here](https://docs.google.com/forms/d/e/1FAIpQLSfDLbqNppt1tqAblou-HTvQRNKwEEsD_uAYe24eOovFB-pANg/viewform?usp=header))
 - **Jun 2026** — I gave an invited talk at the [Machine Learning in Biology Summer School](https://ibusummerschool.netlify.app/){:target="_blank"} (university of Bern) on *From imperfect and multimodal data to ecological understanding* 🗣️
 - **Jun 2026** — We organized the [DeepSDM Day 2026](https://eceo-epfl.github.io/deepsdm2026/){:target="_blank"}, a one-day workshop on deep learning for species distribution modeling at EPFL 🦚
 - **May 2026** — Our paper was published in *Ecological Informatics*, showing that [multi-scale SDMs](https://www.sciencedirect.com/science/article/pii/S1574954126002050) with deep learning improve predictive perfomance across environmental predictors and taxonomic groups 🌿🪲🐸
