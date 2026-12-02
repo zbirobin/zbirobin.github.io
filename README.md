@@ -19,6 +19,17 @@ All in Ruby terminal:
 gem install bundler jekyll
 ```
 
+> **Linux note:** If you get `Gem::FilePermissionError` (no write permission for `/var/lib/gems/...`), don't use `sudo`. Install gems into your home directory instead:
+>
+> ```bash
+> echo 'export GEM_HOME="$HOME/gems"' >> ~/.bashrc
+> echo 'export PATH="$HOME/gems/bin:$PATH"' >> ~/.bashrc
+> source ~/.bashrc
+> gem install bundler jekyll
+> ```
+>
+> On Ruby 2.7, use `gem install jekyll bundler:2.4.22` instead, since newer Bundler versions require Ruby 3.0 or newer. A version manager such as [rbenv](https://github.com/rbenv/rbenv) with a current Ruby avoids both issues.
+
 Verify:
 
 ```bash

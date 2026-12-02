@@ -27,3 +27,6 @@ codekit-config.json
 .sass-cache
 _asset_bundler_cache
 _site
+
+# Thesis LaTeX sources (the web version is generated into _pages/thesis)
+/thesis/

@@ -4,6 +4,8 @@ main:
     url: /
   - title: "Publications"
     url: /publications/
+  - title: "PhD Thesis"
+    url: /thesis/
   - title: "Academic Services"
     url: /services/
   #- title: "Blog"

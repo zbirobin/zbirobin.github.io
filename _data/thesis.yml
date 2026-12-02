@@ -1,0 +1,64 @@
+chapters:
+  - number: "1"
+    slug: "introduction"
+    title: "Introduction"
+    url: "/thesis/introduction/"
+    figure: "/assets/thesis/img/introduction/ecosystem_services.webp"
+    sections: 4
+    based_on: [{"key": "zbinden2024selection", "url": "/publications/pseudo_absences/", "text": "Zbinden, R., van Tiel, N., Kellenberger, B., Hughes, L., and Tuia, D. (2024a). On the selection and effectiveness of pseudo-absences for species distribution modeling with deep learning.  Ecological Informatics, 81:102623."}, {"key": "zbinden2026masksdm", "url": "/publications/masksdm/", "text": "Zbinden, R., van Tiel, N., Sumbul, G., Vanalli, C., Kellenberger, B., and Tuia, D. (2026b). MaskSDM with Shapley values to improve flexibility, robustness and explainability in species distribution modelling.  Methods in Ecology and Evolution, 17(1):188–206."}, {"key": "zbinden2026miam", "url": "/publications/miam/", "text": "Zbinden, R., Monteith-Finas, W., Sumbul, G., van Tiel, N., Vanalli, C., and Tuia, D. (2026a). MIAM: Modality Imbalance-Aware Masking for Multimodal Ecological Applications. In  International Conference on Learning Representations (ICLR). Equal contribution by Robin Zbinden and Wesley Monteith-Finas."}, {"key": "abdelwahed2026ciso", "url": "/publications/ciso/", "text": "Abdelwahed, H. R., Teng, M., Zbinden, R., Pollock, L., Larochelle, H., Tuia, D., and Rolnick, D. (2026). CISO: Species distribution modelling Conditioned on Incomplete Species Observations.  Methods in Ecology and Evolution, 17(3):947–962. Equal contribution by Hager Radi Abdelwahed, Mélisande Teng, and Robin Zbinden."}, {"key": "tuia2026deep", "url": "", "text": "Tuia, D., Vanalli, C., van Tiel, N., Zbinden, R., Arens, E., Brun, P., Joly, A., Kellenberger, B., Mac Aodha, O., Pellissier, L., Pollock, L., and Hartig, F. (2026). Deep Learning Enables a New Generation of Species Distribution Models. Manuscript under review; equal contribution by Devis Tuia, Chiara Vanalli, Nina van Tiel, and Robin Zbinden."}, {"key": "russwurm2024locationencoding", "url": "https://marcrusswurm.com/locationencoder/", "text": "Rußwurm, M., Klemmer, K., Rolf, E., Zbinden, R., and Tuia, D. (2024). Geographic Location Encoding with Spherical Harmonics and Sinusoidal Representation Networks. In  International Conference on Learning Representations (ICLR)."}, {"key": "xu2026geofar", "url": "https://eceo-epfl.github.io/GeoFAR/", "text": "Xu, C., Sumbul, G., Mi, L., Zbinden, R., and Tuia, D. (2026). GeoFAR: Geography-Informed Frequency-Aware Super-Resolution for Climate Data. In  International Conference on Learning Representations (ICLR)."}, {"key": "vanalli2026migrating", "url": "", "text": "Vanalli, C., Zbinden, R., Van Tiel, N., and Tuia, D. (2026). Migrating in a Warming World: A Deep Learning Approach to Predict Pan-American Seasonal Shifts in the Monarch Butterfly Niche.  Global Change Biology, 32(3):e70805."}, {"key": "van2026multi", "url": "", "text": "van Tiel, N., Zbinden, R., Vanalli, C., Kellenberger, B., Pellissier, L., and Tuia, D. (2026). Multi-scale neural networks enhance species distribution modelling across predictors and taxonomic groups.  Ecological Informatics, 96:103799."}, {"key": "arens2026sage", "url": "https://earens.github.io/sage/", "text": "Arens, E., van Tiel, N., Zbinden, R., Robert, D., Drees, L., Vanalli, C., Kellenberger, B., Zimmermann, N. E., Pellissier, L., Tuia, D., and Wegner, J. D. (2026). SAGE: A Sampling-Aware Global Evaluation Benchmark for Species Distribution Modeling. Manuscript under review; equal contribution by Emilia Arens, Nina van Tiel, and Robin Zbinden."}, {"key": "zbinden2023exploring", "url": "", "text": "Zbinden, R., van Tiel, N., Kellenberger, B. A., Hughes, L., and Tuia, D. (2023). Exploring neural networks and their potential for species distribution modeling. In  International Conference on Learning Representations (ICLR) Workshops. Equal contribution by Robin Zbinden and Nina van Tiel."}, {"key": "zbinden2024imbalance", "url": "", "text": "Zbinden, R., van Tiel, N., Rußwurm, M., and Tuia, D. (2024b). Imbalance-aware presence-only loss function for species distribution modeling. In  International Conference on Learning Representations (ICLR) Workshops."}, {"key": "zbinden2024masksdm", "url": "/publications/masksdm/", "text": "Zbinden, R., van Tiel, N., Sumbul, G., Kellenberger, B., and Tuia, D. (2024c). MaskSDM: Adaptive Species Distribution Modeling Through Data Masking. In  European Conference on Computer Vision (ECCV) Workshops, pages 188–197. Springer."}, {"key": "van2024multi", "url": "", "text": "van Tiel, N., Zbinden, R., Dalsasso, E., Kellenberger, B., Pellissier, L., and Tuia, D. (2024b). Multi-scale and Multimodal Species Distribution Modeling. In  European Conference on Computer Vision (ECCV) Workshops, pages 151–159. Springer."}]
+  - number: "2"
+    slug: "related-work"
+    title: "Related Work"
+    url: "/thesis/related-work/"
+    figure: "/assets/thesis/img/related-work/ecological_niche.webp"
+    sections: 3
+    based_on: []
+  - number: "3"
+    slug: "presence-only-loss"
+    title: "Imbalance-Aware Presence-Only Loss Function for Species Distribution Modeling"
+    url: "/thesis/presence-only-loss/"
+    figure: "/assets/thesis/img/presence-only-loss/introduction.svg"
+    sections: 8
+    based_on: [{"key": "zbinden2024selection", "url": "/publications/pseudo_absences/", "text": "Zbinden, R., van Tiel, N., Kellenberger, B., Hughes, L., and Tuia, D. (2024a). On the selection and effectiveness of pseudo-absences for species distribution modeling with deep learning.  Ecological Informatics, 81:102623."}, {"key": "zbinden2024imbalance", "url": "", "text": "Zbinden, R., van Tiel, N., Rußwurm, M., and Tuia, D. (2024b). Imbalance-aware presence-only loss function for species distribution modeling. In  International Conference on Learning Representations (ICLR) Workshops."}]
+  - number: "4"
+    slug: "masksdm"
+    title: "MaskSDM: Flexible, Robust, and Explainable Species Distribution Modeling with Masked Modeling"
+    url: "/thesis/masksdm/"
+    figure: "/assets/thesis/img/masksdm/MaskSDM_applications.webp"
+    sections: 6
+    based_on: [{"key": "zbinden2026masksdm", "url": "/publications/masksdm/", "text": "Zbinden, R., van Tiel, N., Sumbul, G., Vanalli, C., Kellenberger, B., and Tuia, D. (2026b). MaskSDM with Shapley values to improve flexibility, robustness and explainability in species distribution modelling.  Methods in Ecology and Evolution, 17(1):188–206."}, {"key": "zbinden2024masksdm", "url": "/publications/masksdm/", "text": "Zbinden, R., van Tiel, N., Sumbul, G., Kellenberger, B., and Tuia, D. (2024c). MaskSDM: Adaptive Species Distribution Modeling Through Data Masking. In  European Conference on Computer Vision (ECCV) Workshops, pages 188–197. Springer."}]
+  - number: "5"
+    slug: "miam"
+    title: "MIAM: Modality Imbalance-Aware Masking for Multimodal Ecological Applications"
+    url: "/thesis/miam/"
+    figure: "/assets/thesis/img/miam/figure_1.webp"
+    sections: 8
+    based_on: [{"key": "zbinden2026miam", "url": "/publications/miam/", "text": "Zbinden, R., Monteith-Finas, W., Sumbul, G., van Tiel, N., Vanalli, C., and Tuia, D. (2026a). MIAM: Modality Imbalance-Aware Masking for Multimodal Ecological Applications. In  International Conference on Learning Representations (ICLR). Equal contribution by Robin Zbinden and Wesley Monteith-Finas."}]
+  - number: "6"
+    slug: "ciso"
+    title: "CISO: Species Distribution Modeling Conditioned on Incomplete Species Observations"
+    url: "/thesis/ciso/"
+    figure: "/assets/thesis/img/ciso/overview_dataset.svg"
+    sections: 6
+    based_on: [{"key": "abdelwahed2026ciso", "url": "/publications/ciso/", "text": "Abdelwahed, H. R., Teng, M., Zbinden, R., Pollock, L., Larochelle, H., Tuia, D., and Rolnick, D. (2026). CISO: Species distribution modelling Conditioned on Incomplete Species Observations.  Methods in Ecology and Evolution, 17(3):947–962. Equal contribution by Hager Radi Abdelwahed, Mélisande Teng, and Robin Zbinden."}]
+  - number: "7"
+    slug: "deepsdms-perspective"
+    title: "Deep Learning Enables a New Generation of Species Distribution Models"
+    url: "/thesis/deepsdms-perspective/"
+    figure: "/assets/thesis/img/deepsdms-perspective/NEWFigure2_R1.webp"
+    sections: 0
+    based_on: [{"key": "tuia2026deep", "url": "", "text": "Tuia, D., Vanalli, C., van Tiel, N., Zbinden, R., Arens, E., Brun, P., Joly, A., Kellenberger, B., Mac Aodha, O., Pellissier, L., Pollock, L., and Hartig, F. (2026). Deep Learning Enables a New Generation of Species Distribution Models. Manuscript under review; equal contribution by Devis Tuia, Chiara Vanalli, Nina van Tiel, and Robin Zbinden."}]
+  - number: "8"
+    slug: "synthesis"
+    title: "Synthesis"
+    url: "/thesis/synthesis/"
+    figure: "/assets/thesis/img/synthesis/boxplot_geolifeclef.svg"
+    sections: 4
+    based_on: []
+  - number: "A"
+    slug: "appendix"
+    title: "Appendix"
+    url: "/thesis/appendix/"
+    figure: "/assets/thesis/img/appendix/bias_all.webp"
+    sections: 6
+    based_on: [{"key": "zbinden2024selection", "url": "/publications/pseudo_absences/", "text": "Zbinden, R., van Tiel, N., Kellenberger, B., Hughes, L., and Tuia, D. (2024a). On the selection and effectiveness of pseudo-absences for species distribution modeling with deep learning.  Ecological Informatics, 81:102623."}, {"key": "zbinden2026masksdm", "url": "/publications/masksdm/", "text": "Zbinden, R., van Tiel, N., Sumbul, G., Vanalli, C., Kellenberger, B., and Tuia, D. (2026b). MaskSDM with Shapley values to improve flexibility, robustness and explainability in species distribution modelling.  Methods in Ecology and Evolution, 17(1):188–206."}, {"key": "zbinden2026miam", "url": "/publications/miam/", "text": "Zbinden, R., Monteith-Finas, W., Sumbul, G., van Tiel, N., Vanalli, C., and Tuia, D. (2026a). MIAM: Modality Imbalance-Aware Masking for Multimodal Ecological Applications. In  International Conference on Learning Representations (ICLR). Equal contribution by Robin Zbinden and Wesley Monteith-Finas."}, {"key": "abdelwahed2026ciso", "url": "/publications/ciso/", "text": "Abdelwahed, H. R., Teng, M., Zbinden, R., Pollock, L., Larochelle, H., Tuia, D., and Rolnick, D. (2026). CISO: Species distribution modelling Conditioned on Incomplete Species Observations.  Methods in Ecology and Evolution, 17(3):947–962. Equal contribution by Hager Radi Abdelwahed, Mélisande Teng, and Robin Zbinden."}]

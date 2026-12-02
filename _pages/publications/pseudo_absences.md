@@ -91,7 +91,7 @@ custom_js:
 <div class="column has-text-centered">
 <div class="publication-links">
   <span class="link-block">
-    <a href="https://www.sciencedirect.com/science/article/pii/S1574954124001651?via%3Dihub" target="_blank"
+    <a href="https://www.sciencedirect.com/science/article/pii/S1574954124001651" target="_blank"
       class="external-link button is-normal is-rounded is-dark">
       <span class="icon">
         <i class="fas fa-file-pdf"></i>

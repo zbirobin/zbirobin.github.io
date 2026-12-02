@@ -109,7 +109,7 @@ selected_publications:
       <span class="tight-links">
           **🌐 <a href="/publications/pseudo_absences/" target="_blank"
           rel="noopener noreferrer">Webpage</a> &nbsp;·&nbsp;**
-          **📄 <a href="https://www.sciencedirect.com/science/article/pii/S1574954124001651?via%3Dihub" target="_blank"
+          **📄 <a href="https://www.sciencedirect.com/science/article/pii/S1574954124001651" target="_blank"
           rel="noopener noreferrer">Paper</a> &nbsp;·&nbsp;**
           **💻 <a href="https://github.com/eceo-epfl/SDM-full-weighted-loss" target="_blank"
           rel="noopener noreferrer">Code</a>**
@@ -257,7 +257,7 @@ publications:
       <span class="tight-links">
           **🌐 <a href="/publications/pseudo_absences/" target="_blank"
           rel="noopener noreferrer">Webpage</a> &nbsp;·&nbsp;**
-          **📄 <a href="https://www.sciencedirect.com/science/article/pii/S1574954124001651?via%3Dihub" target="_blank"
+          **📄 <a href="https://www.sciencedirect.com/science/article/pii/S1574954124001651" target="_blank"
           rel="noopener noreferrer">Paper</a> &nbsp;·&nbsp;**
           **💻 <a href="https://github.com/eceo-epfl/SDM-full-weighted-loss" target="_blank"
           rel="noopener noreferrer">Code</a>**
