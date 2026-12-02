@@ -20,7 +20,7 @@ title                    : "Robin Zbinden"
 title_separator          : "-"
 subtitle                 : # site tagline that appears below site title in masthead
 name                     : "Robin Zbinden"
-description              : "Robin Zbinden — PhD candidate at EPFL working on machine learning for ecology and biodiversity monitoring."
+description              : "Robin Zbinden — Postdoctoral researcher at EPFL working on machine learning for Earth observation, environmental monitoring, and ecology."
 url                      : "https://zbirobin.github.io/" # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : # the subpath of your site, e.g. "/blog"
 repository               : # GitHub username/repo-name e.g. "mmistakes/minimal-mistakes"
@@ -104,7 +104,7 @@ analytics:
 author:
   name             : "Robin Zbinden"
   avatar           : "/assets/images/bio-photo.jpeg"
-  bio              : "PhD candidate in Machine Learning <br> for Ecology at EPFL"
+  bio              : "Postdoc at EPFL <br> AI for Earth Observation & Ecology"
   location         : "Lausanne, Switzerland"
   #email            : "robin.zbinden@epfl.ch"
   links:
