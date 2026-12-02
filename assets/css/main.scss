@@ -101,3 +101,18 @@ body {
   content: none !important;
   display: none !important;
 }
+
+/* Scrollable news box: shows the latest items, older ones by scrolling */
+.news-scroll {
+  max-height: 35em;
+  overflow-y: auto;
+  padding-right: 0.75em;
+  border-top: 1px solid #e5e5e5;
+  border-bottom: 1px solid #e5e5e5;
+  scrollbar-width: thin;
+
+  ul {
+    margin-top: 0.75em;
+    margin-bottom: 0.75em;
+  }
+}

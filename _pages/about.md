@@ -127,6 +127,8 @@ Before starting my PhD, I completed a **Master's degree in Data Science** and a 
 
 ## News
 
+<div class="news-scroll" markdown="1">
+
 - **Sep 2026** — I co-organized the [AI+Environment Summit](https://ai-environment-summit.com/){:target="_blank"} in Zürich 🦜
 - **Aug 2026** — I successfully defended my PhD thesis, entitled *Deep Learning for Species Distribution Modeling: from Imperfect and Multimodal Data to Ecological Understanding* 🎉 My public defense is scheduled for the 30th of October 2026 at EPFL (register [here](https://docs.google.com/forms/d/e/1FAIpQLSfDLbqNppt1tqAblou-HTvQRNKwEEsD_uAYe24eOovFB-pANg/viewform?usp=header))
 - **Jun 2026** — I gave an invited talk at the [Machine Learning in Biology Summer School](https://ibusummerschool.netlify.app/){:target="_blank"} (university of Bern) on *From imperfect and multimodal data to ecological understanding* 🗣️
@@ -139,6 +141,8 @@ Before starting my PhD, I completed a **Master's degree in Data Science** and a 
 - **Jan 2026** — [CISO](/publications/ciso/){:target="_blank"} has been published in *Methods in Ecology and Evolution* 🥳 I also presented this new approach for conditioning SDMs on incomplete observations at the [TIBS conference](https://conferences.au.dk/tibs-aarhus-2026){:target="_blank"} in Aarhus 🇩🇰
 - **Nov 2025** — Our [MaskSDM](/publications/masksdm/){:target="_blank"} paper has been published in *Methods in Ecology and Evolution* 🎉
 - **Oct 2025** — I co-organized the [AI+Environment Summit](https://ai-environment-summit.com/){:target="_blank"} in Zürich 🌿
+
+</div>
 
 
 ## Selected publications
