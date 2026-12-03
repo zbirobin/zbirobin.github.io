@@ -3,7 +3,7 @@
 # entries, by year).
 # Fields:
 #   authors: markdown; bold your own name, \* marks equal contribution
-#   kind:    thesis, journal, conference or workshop (sets the color)
+#   kind:    thesis, journal, conference, workshop or preprint (sets the color)
 #   venue:   shown as a tag
 #   award:   optional, shown as a tag after the venue
 #   image:   thumbnail (~640px WebP in /assets/images/thumbs/)
@@ -22,6 +22,20 @@
   links:
     - {type: read, url: /thesis/}
     - {type: paper, url: "https://infoscience.epfl.ch/entities/publication/47c2182c-e815-464b-ac49-3996c10cf0e3"}
+
+- id: sage
+  year: 2026
+  kind: preprint
+  title: "SAGE: A Sampling-Aware Global Evaluation Benchmark for Species Distribution Modeling"
+  authors: 'Emilia Arens\*, Nina van Tiel\*, **Robin Zbinden**\*, Damien Robert, Lukas Drees, Chiara Vanalli, Benjamin Kellenberger, Niklaus E. Zimmermann, Loïc Pellissier, Devis Tuia, Jan Dirk Wegner'
+  venue: "arXiv preprint, 2026"
+  image: /assets/images/thumbs/sage.webp
+  alt: "SAGE overview: 5,771 plant species with GBIF presence-only records for training and sPlotOpen presence-absence plots for evaluation; species grouped by sampling effort and relative prevalence; models compared per group"
+  links:
+    - {type: webpage, url: "https://earens.github.io/sage/"}
+    - {type: paper, url: "https://arxiv.org/abs/2609.31082"}
+    - {type: code, url: "https://github.com/earens/sage-sdm-benchmark"}
+    - {type: data, url: "https://zenodo.org/records/21297133"}
 
 - id: multi_scale_ei
   year: 2026
