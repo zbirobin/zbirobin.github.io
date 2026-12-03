@@ -61,23 +61,23 @@ custom_js:
 
 <div class="is-size-6 publication-authors">
   <span class="author-block stacked">
-    <img class="author-avatar" src="/assets/images/bio-photo.jpeg" alt="Robin Zbinden">
+    <img class="author-avatar" src="/assets/images/authors/thumbs/robin.webp" alt="Robin Zbinden">
     <a href="/" target="_blank" style="text-decoration:none;">Robin Zbinden</a>
   </span>
   <span class="author-block stacked">
-    <img class="author-avatar" src="/assets/images/authors/nina.png" alt="Nina van Tiel">
+    <img class="author-avatar" src="/assets/images/authors/thumbs/nina.webp" alt="Nina van Tiel">
     <a href="https://scholar.google.com/citations?user=pCOoHuAAAAAJ&hl=en" target="_blank" style="text-decoration:none;">Nina van Tiel</a>
   </span>
   <span class="author-block stacked">
-    <img class="author-avatar" src="/assets/images/authors/beni.png" alt="Benjamin Kellenberger">
+    <img class="author-avatar" src="/assets/images/authors/thumbs/beni.webp" alt="Benjamin Kellenberger">
     <a href="https://bkellenb.github.io/" target="_blank" style="text-decoration:none;">Benjamin Kellenberger</a>
   </span>
   <span class="author-block stacked">
-    <img class="author-avatar" src="/assets/images/authors/lloyd.png" alt="Lloyd Hughes">
+    <img class="author-avatar" src="/assets/images/authors/thumbs/lloyd.webp" alt="Lloyd Hughes">
     <a href="https://scholar.google.com/citations?user=U0iNUnAAAAAJ&hl=en&oi=ao" target="_blank" style="text-decoration:none;">Lloyd Hughes</a>
   </span>
   <span class="author-block stacked">
-    <img class="author-avatar" src="/assets/images/authors/devis.png" alt="Devis Tuia">
+    <img class="author-avatar" src="/assets/images/authors/thumbs/devis.webp" alt="Devis Tuia">
     <a href="https://scholar.google.com/citations?hl=en&user=p3iJiLIAAAAJ" target="_blank" style="text-decoration:none;">Devis Tuia</a>
   </span>
   </div>

@@ -64,31 +64,31 @@ Species Observations</h2>
 
 <div class="is-size-7 publication-authors">
   <span class="author-block stacked">
-    <img class="author-avatar" src="/assets/images/authors/hager.png" alt="Hager Radi Abdelwahed">
+    <img class="author-avatar" src="/assets/images/authors/thumbs/hager.webp" alt="Hager Radi Abdelwahed">
     <a href="https://hagerrady13.github.io/" target="_blank" style="text-decoration:none;">Hager Radi Abdelwahed*</a>
   </span>
   <span class="author-block stacked">
-    <img class="author-avatar" src="/assets/images/authors/melisande.png" alt="Mélisande Teng">
+    <img class="author-avatar" src="/assets/images/authors/thumbs/melisande.webp" alt="Mélisande Teng">
     <a href="https://melisandeteng.github.io/" target="_blank" style="text-decoration:none;">Mélisande Teng*</a>
   </span>
   <span class="author-block stacked">
-    <img class="author-avatar" src="/assets/images/bio-photo.jpeg" alt="Robin Zbinden">
+    <img class="author-avatar" src="/assets/images/authors/thumbs/robin.webp" alt="Robin Zbinden">
     <a href="/" target="_blank" style="text-decoration:none;">Robin Zbinden*</a>
   </span>
   <span class="author-block stacked">
-    <img class="author-avatar" src="/assets/images/authors/laura.png" alt="Laura Pollock">
+    <img class="author-avatar" src="/assets/images/authors/thumbs/laura.webp" alt="Laura Pollock">
     <a href="/" target="_blank" style="text-decoration:none;">Laura Pollock</a>
   </span>
   <span class="author-block stacked">
-    <img class="author-avatar" src="/assets/images/authors/hugo.png" alt="Hugo Larochelle">
+    <img class="author-avatar" src="/assets/images/authors/thumbs/hugo.webp" alt="Hugo Larochelle">
     <a href="/" target="_blank" style="text-decoration:none;">Hugo Larochelle</a>
   </span>
   <span class="author-block stacked">
-    <img class="author-avatar" src="/assets/images/authors/devis.png" alt="Devis Tuia">
+    <img class="author-avatar" src="/assets/images/authors/thumbs/devis.webp" alt="Devis Tuia">
     <a href="https://scholar.google.com/citations?hl=en&user=p3iJiLIAAAAJ" target="_blank" style="text-decoration:none;">Devis Tuia</a>
   </span>
   <span class="author-block stacked">
-    <img class="author-avatar" src="/assets/images/authors/david.png" alt="David Rolnick">
+    <img class="author-avatar" src="/assets/images/authors/thumbs/david.webp" alt="David Rolnick">
     <a href="/" target="_blank" style="text-decoration:none;">David Rolnick</a>
   </span>
   </div>

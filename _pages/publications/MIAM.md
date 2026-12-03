@@ -58,27 +58,27 @@ custom_js:
 
 <div class="is-size-6 publication-authors">
   <span class="author-block stacked">
-    <img class="author-avatar" src="/assets/images/bio-photo.jpeg" alt="Robin Zbinden">
+    <img class="author-avatar" src="/assets/images/authors/thumbs/robin.webp" alt="Robin Zbinden">
     <a href="/" target="_blank" style="text-decoration:none;">Robin Zbinden*</a>
   </span>
   <span class="author-block stacked">
-    <img class="author-avatar" src="/assets/images/authors/wesley.jpg" alt="Wesley Monteith-Finas">
+    <img class="author-avatar" src="/assets/images/authors/thumbs/wesley.webp" alt="Wesley Monteith-Finas">
     <a href="https://www.linkedin.com/in/wesley-monteith-959bab237/?originalSubdomain=ch" target="_blank" style="text-decoration:none;">Wesley Monteith-Finas*</a>
   </span>
   <span class="author-block stacked">
-    <img class="author-avatar" src="/assets/images/authors/gencer.png" alt="Gencer Sumbul">
+    <img class="author-avatar" src="/assets/images/authors/thumbs/gencer.webp" alt="Gencer Sumbul">
     <a href="https://scholar.google.com/citations?user=beJ28JMAAAAJ&hl=tr" target="_blank" style="text-decoration:none;">Gencer Sumbul</a>
   </span>
   <span class="author-block stacked">
-    <img class="author-avatar" src="/assets/images/authors/nina.png" alt="Nina van Tiel">
+    <img class="author-avatar" src="/assets/images/authors/thumbs/nina.webp" alt="Nina van Tiel">
     <a href="https://scholar.google.com/citations?user=pCOoHuAAAAAJ&hl=en" target="_blank" style="text-decoration:none;">Nina van Tiel</a>
   </span>
   <span class="author-block stacked">
-    <img class="author-avatar" src="/assets/images/authors/chiara.png" alt="Chiara Vanalli">
+    <img class="author-avatar" src="/assets/images/authors/thumbs/chiara.webp" alt="Chiara Vanalli">
     <a href="https://chiaravanalli.weebly.com/" target="_blank" style="text-decoration:none;">Chiara Vanalli</a>
   </span>
   <span class="author-block stacked">
-    <img class="author-avatar" src="/assets/images/authors/devis.png" alt="Devis Tuia">
+    <img class="author-avatar" src="/assets/images/authors/thumbs/devis.webp" alt="Devis Tuia">
     <a href="https://scholar.google.com/citations?hl=en&user=p3iJiLIAAAAJ" target="_blank" style="text-decoration:none;">Devis Tuia</a>
   </span>
   </div>
