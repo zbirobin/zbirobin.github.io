@@ -431,11 +431,11 @@ const DS=[
     pts:sampleCube(N,4), isolated:false, ps:0.026, op:0.18 },
 
   { letter:'g', name:'Beta Hypercube',
-    desc:'Mixture of product Beta distributions <br>(this work)',
+    desc:'Mixture of product beta distributions <br>(this work)',
     pts:sampleBeta(N,sh,[lg,lg,...Array(6).fill(sm)],[1,1,1],5), isolated:false, ps:0.026, op:0.22 },
 
   { letter:'h', name:'MIAM',
-    desc:'Dynamic imbalance-aware Beta hypercube <br>(this work)',
+    desc:'Dynamic imbalance-aware beta hypercube <br>(this work)',
     pts:sampleBeta(N,sh,[lg,lg,...Array(6).fill(sm)],[2,2,0.25],6), isolated:false, ps:0.026, op:0.22 },
 ];
 
@@ -771,8 +771,8 @@ document.getElementById('caption').innerHTML=
   `<b>(d)</b>&thinsp;Modality dropout with fixed probability. `+
   `<b>(e)</b>&thinsp;OPM (dynamic masking): modality&thinsp;3 is never masked. `+
   `<b>(f)</b>&thinsp;Uniform hypercube: independent p<sub>m</sub>&thinsp;∼&thinsp;<i>U</i>(0,1) per modality for full support. `+
-  `<b>(g)</b>&thinsp;Beta hypercube: mixture of product-Beta distributions to prioritize corners. `+
-  `<b>(h)</b>&thinsp;MIAM (dynamic masking): Beta hypercube with imbalance-aware adjustments, `+
+  `<b>(g)</b>&thinsp;Beta hypercube: mixture of product beta distributions to prioritize corners. `+
+  `<b>(h)</b>&thinsp;MIAM (dynamic masking): beta hypercube with imbalance-aware adjustments, `+
   `causing modality&thinsp;3 to be masked less often than the others.`;
 
 // Reset button
