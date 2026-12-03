@@ -77,6 +77,23 @@ body {
   margin-bottom: .35rem;
 }
 
+/* smaller author cells on phones: three per row instead of two */
+@media (max-width: 600px) {
+  .author-block.stacked {
+    width: 84px;
+    margin: .2rem .15rem;
+    font-size: .85rem;
+  }
+  .hero-text-wrapper {
+    padding: .75rem .5rem;
+  }
+  .author-avatar {
+    width: 56px;
+    height: 56px;
+    border-width: 2px;
+  }
+}
+
 /* Remove any dimming/grayscale effects applied to the entire sidebar */
 .sidebar,
 .sidebar__right {

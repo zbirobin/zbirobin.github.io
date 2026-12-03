@@ -762,8 +762,13 @@ code {
     padding: 1rem;
   }
   
-  .content.has-text-justified {
+  /* justified text leaves big gaps on narrow screens */
+  .content.has-text-justified,
+  .has-text-justified {
     font-size: 1rem;
+    text-align: left !important;
+    hyphens: auto;
+    -webkit-hyphens: auto;
   }
 }
 
@@ -796,11 +801,17 @@ code {
     max-width: 90vw;
   }
   
+  /* two buttons per row instead of a tall full-width stack */
   .link-block {
-    display: block;
-    margin-bottom: 0.5rem;
+    display: inline-block;
+    width: calc(50% - 0.5rem);
+    margin-bottom: 0.25rem;
   }
-  
+
+  .link-block a {
+    margin: 4px 0;
+  }
+
   .button {
     width: 100%;
     justify-content: center;

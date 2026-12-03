@@ -45,11 +45,7 @@ custom_js:
 </div> -->
 
 <main id="main-content">
-  <section class="hero hero-with-bg">
-    <div class="hero-image-container">
-      <!-- TODO: Change background image. Set opacitiy to 0 if you don't want an image background -->
-      <img style="opacity: 0;" src="{{ '/assets/images/academic_template/background.png' | relative_url }}" alt="Background picture">
-    </div>
+  <section class="hero">
 
 <div class="hero-body">
 <div class="container is-max-desktop">
@@ -115,16 +111,6 @@ custom_js:
     </a>
   </span>
 
-  <span class="link-block" style="display:none;">
-    <a href="" target="_blank"
-      class="external-link button is-normal is-rounded is-dark">
-      <span class="icon">
-        <i class="fas fa-file-alt"></i>
-      </span>
-      <span>arXiv</span>
-    </a>
-  </span>
-
   <span class="link-block">
     <a href="https://huggingface.co/zbirobin/MIAM" target="_blank"
       class="external-link button is-normal is-rounded is-dark">
@@ -149,7 +135,7 @@ custom_js:
     <a href="https://iclr.cc/virtual/2026/poster/10007377" target="_blank"
       class="external-link button is-normal is-rounded is-dark">
       <span class="icon">
-        <i class="fas fa-image"></i>
+        <i class="fas fa-play"></i>
       </span>
       <span>Video</span>
     </a>
@@ -180,9 +166,9 @@ custom_js:
           </p>
         </div>
 
-        <div style="text-align: justify; margin: 40px 0;">
+        <div class="has-text-justified" style="margin: 40px 0;">
           <img src="{{ '/assets/images/miam/miam_main.png' | relative_url }}" alt="MIAM main figure" style="max-width: 100%; height: auto;">
-          <p class="is-size-9" style="margin-top: 8px;">
+          <p class="is-size-7" style="margin-top: 8px;">
             <strong>Overview of MIAM.</strong>
             <strong>(Left)</strong> Each token of modality <em>m</em> is masked with probability <strong>p</strong><em><sub>m</sub></em>, sampled from a mixture of product beta distributions.
             <strong>(Right)</strong> The distribution parameters are modulated by <em>ρ<sub>s<sub>m</sub></sub></em> and <em>ρ<sub>d<sub>m</sub></sub></em>, derived from the per-modality performance <em>s<sub>m</sub></em> and its absolute derivative <em>d<sub>m</sub></em>.
@@ -289,7 +275,9 @@ custom_js:
   <div style="display: flex; justify-content: center; width: 100%;">
     <iframe id="hypercubes-frame"
             src="/assets/html/hypercubes.html"
-            style="width: 100%; max-width: 900px; min-height: 1300px; border: none;"
+            title="Masking strategies as distributions over the unit hypercube"
+            loading="lazy"
+            style="width: 100%; max-width: 900px; height: 1000px; border: none;"
             frameborder="0"
             scrolling="no">
     </iframe>
@@ -357,13 +345,16 @@ custom_js:
       </div>
     </div>
   </div>
+</section>
 
 
 <section class="section pt-0" style="padding-bottom: 0.5rem;">
   <div style="display: flex; justify-content: center; width: 100%;">
     <iframe id="miam-interactive-frame"
             src="/assets/html/miam_interactive.html"
-            style="width: 100%; max-width: 900px; min-height: 1100px; border: none;"
+            title="Interactive MIAM masking distribution"
+            loading="lazy"
+            style="width: 100%; max-width: 900px; height: 1100px; border: none;"
             frameborder="0"
             scrolling="no">
     </iframe>
@@ -389,7 +380,6 @@ custom_js:
   });
 })();
 </script>
-</section>
 
 
 <!-- Main contributions -->
@@ -482,22 +472,55 @@ custom_js:
     tokenDefinitionTooltip.style.top = `${Math.max(pad, Math.min(y, maxY))}px`;
   }
 
-  document.querySelectorAll('.token-term').forEach((el) => {
-    el.addEventListener('mouseenter', (event) => {
-      const definition = el.getAttribute('data-token-definition');
-      if (!definition) return;
-      tokenDefinitionTooltip.textContent = definition;
-      tokenDefinitionTooltip.classList.add('is-visible');
-      tokenDefinitionTooltip.setAttribute('aria-hidden', 'false');
+  let openTerm = null;
+
+  function show(el, event) {
+    const definition = el.getAttribute('data-token-definition');
+    if (!definition) return;
+    tokenDefinitionTooltip.textContent = definition;
+    tokenDefinitionTooltip.classList.add('is-visible');
+    tokenDefinitionTooltip.setAttribute('aria-hidden', 'false');
+    openTerm = el;
+    if (event && event.clientX !== undefined && (event.clientX || event.clientY)) {
       placeTooltip(event);
+    } else {
+      // tap / keyboard: anchor below the term
+      const r = el.getBoundingClientRect();
+      placeTooltip({ clientX: r.left, clientY: r.bottom - OFFSET_Y + 6 });
+    }
+  }
+
+  function hide() {
+    tokenDefinitionTooltip.classList.remove('is-visible');
+    tokenDefinitionTooltip.setAttribute('aria-hidden', 'true');
+    openTerm = null;
+  }
+
+  const hasHover = window.matchMedia('(hover: hover)').matches;
+
+  document.querySelectorAll('.token-term').forEach((el) => {
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('role', 'button');
+    el.setAttribute('aria-describedby', 'token-definition-tooltip');
+
+    if (hasHover) {
+      el.addEventListener('mouseenter', (event) => show(el, event));
+      el.addEventListener('mousemove', placeTooltip);
+      el.addEventListener('mouseleave', hide);
+    }
+
+    // tap (touch screens) toggles the definition
+    el.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const r = el.getBoundingClientRect();
+      show(el, { clientX: r.left, clientY: r.bottom - OFFSET_Y + 6 });
     });
 
-    el.addEventListener('mousemove', placeTooltip);
-
-    el.addEventListener('mouseleave', () => {
-      tokenDefinitionTooltip.classList.remove('is-visible');
-      tokenDefinitionTooltip.setAttribute('aria-hidden', 'true');
-    });
+    el.addEventListener('focus', () => show(el));
+    el.addEventListener('blur', hide);
   });
+
+  document.addEventListener('click', () => { if (openTerm) hide(); });
+  window.addEventListener('scroll', () => { if (openTerm && !hasHover) hide(); }, { passive: true });
 })();
 </script>

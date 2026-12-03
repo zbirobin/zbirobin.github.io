@@ -339,6 +339,50 @@ input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.15); }
 .card { animation: fadeUp 0.5s ease both; }
 .card:nth-child(1){ animation-delay:0.05s }
 .card:nth-child(2){ animation-delay:0.15s }
+
+/* params / stats row under the epoch slider */
+.params-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--rule);
+}
+.params-grid > .ctrl-section + .ctrl-section { border-top: none; border-left: 1px solid var(--rule); }
+
+/* sliders: comfortable touch targets */
+.epoch-track, .epoch-thumb, #perfChart { touch-action: pan-y; }
+.epoch-track::before { content:''; position:absolute; left:0; right:0; top:-12px; bottom:-12px; }
+
+/* interaction hint & caption wording: desktop vs touch / narrow */
+.hint-touch, .w-narrow { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .hint-mouse { display: none; }
+  .hint-touch { display: inline; }
+}
+
+/* ── responsive ── */
+@media (max-width: 760px) {
+  .wrap { padding: 20px 10px 22px; }
+  h2 { font-size: 1.7rem; }
+  .subtitle { font-size: 1.05rem; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+  .subtitle-rule { display: none; }
+  .hint-badge { white-space: normal; font-size: 0.78rem; }
+  .main-layout { grid-template-columns: 1fr; gap: 16px; margin-bottom: 16px; }
+  .params-grid { grid-template-columns: 1fr; }
+  .params-grid > .ctrl-section + .ctrl-section { border-left: none; border-top: 1px solid var(--rule); }
+  .ctrl-section { padding: 14px 14px; }
+  .ctrl-label, .epoch-labels { font-size: 0.78rem; }
+  .stats-row { gap: 6px; }
+  .stat-chip { padding: 6px 6px; }
+  .stat-chip .stat-label { font-size: 0.72rem; }
+  .stat-metric-name { font-size: 0.72rem; }
+  .stat-metric-val { font-size: 0.85rem; }
+  input[type=range] { height: 6px; }
+  input[type=range]::-webkit-slider-thumb { width: 22px; height: 22px; }
+  .epoch-thumb { width: 22px; height: 22px; }
+  .caption { font-size: 1.1rem; }
+  .w-wide { display: none; }
+  .w-narrow { display: inline; }
+}
 </style>
 </head>
 <body>
@@ -348,7 +392,7 @@ input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.15); }
   <p class="subtitle">
     Scrub through training to see how the distribution adapts to modality imbalance
     <span class="subtitle-rule"></span>
-    <span class="hint-badge">⟳ drag · scroll to zoom</span>
+    <span class="hint-badge"><span class="hint-mouse">⟳ drag · ctrl + scroll to zoom</span><span class="hint-touch">⟳ swipe sideways or use two fingers to rotate · pinch to zoom</span></span>
   </p>
 
   <div class="main-layout">
@@ -357,7 +401,7 @@ input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.15); }
     <div class="card">
       <div class="card-header">
         <span class="card-title">Training dynamics</span>
-        <span class="card-sub">— drag the epoch marker</span>
+        <span class="card-sub">— drag along the chart to change epoch</span>
       </div>
       <div class="card-body">
         <canvas id="perfChart" height="420"></canvas>
@@ -399,7 +443,7 @@ input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.15); }
         </div>
       </div>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule);">
+      <div class="params-grid">
 
         <!-- κ and λ sliders -->
         <div class="ctrl-section">
@@ -417,7 +461,7 @@ input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.15); }
         </div>
 
         <!-- Live stats -->
-        <div class="ctrl-section" style="border-left:1px solid var(--rule);">
+        <div class="ctrl-section">
           <span class="ctrl-label">Modality scores at epoch <span id="epochNum">50</span></span>
           <div class="stats-row" id="statsRow"></div>
         </div>
@@ -428,11 +472,11 @@ input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.15); }
 
   <p class="caption">
     Interactive MIAM masking distribution for three modalities.
-    <b>Left:</b> Synthetic validation curves — modality&nbsp;1 <span class="dot dot-1"></span> converges rapidly to high performance,
+    <b><span class="w-wide">Left:</span><span class="w-narrow">Top:</span></b> Synthetic validation curves — modality&nbsp;1 <span class="dot dot-1"></span> converges rapidly to high performance,
     modality&nbsp;2 <span class="dot dot-2"></span> converges more gradually, and
     modality&nbsp;3 <span class="dot dot-3"></span> remains comparatively underperforming throughout training.
 
-    <b>Right:</b> Resulting MIAM distribution 
+    <b><span class="w-wide">Right:</span><span class="w-narrow">Middle:</span></b> Resulting MIAM distribution 
     p&nbsp;=&nbsp;(p<sub>1</sub>,&nbsp;p<sub>2</sub>,&nbsp;p<sub>3</sub>), 
     where p<sub><em>m</em></sub> denotes the probability of masking modality <em>m</em>, updated live. 5 000 samples are drawn from the distribution at each epoch.
     <b>Bottom:</b> Adjust the epoch and the MIAM parameters.
@@ -545,6 +589,9 @@ let currentEpoch = 50;
 
 // Stable chart dimensions — read once from parent, never from canvas itself
 const CHART_H = 420;
+const LEG_FONT = '13px "Crimson Pro",Georgia,serif';
+const LEG_SWATCH_W = 40;   // solid + dashed swatch + gap before label
+const LEG_ROW_H = 20;
 let chartW = 0; // set on first draw and resize only
 
 function getChartW(){
@@ -555,7 +602,12 @@ function getChartW(){
 function drawChart(epoch){
   const dpr = Math.min(window.devicePixelRatio||1, 2);
   const W = chartW || getChartW();
-  const H = CHART_H;
+  // Legend layout: modalities side by side if they fit, otherwise one per row
+  ctx2d.font = LEG_FONT;
+  const legItemW = Math.max(...MODS.map(m => ctx2d.measureText(m.name).width)) + LEG_SWATCH_W + 12;
+  const legStacked = legItemW * 3 > W - 62 - 24;
+  const legExtra = legStacked ? LEG_ROW_H * (MODS.length - 1) : 0;
+  const H = CHART_H + legExtra;
   const pw_px = W * dpr;
   const ph_px = H * dpr;
   // Set pixel buffer size — but only update if actually changed (avoids reflow loop)
@@ -566,7 +618,7 @@ function drawChart(epoch){
   chartCanvas.style.height = H + 'px';
   ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  const PAD = { top:28, right:24, bottom:110, left:62 };
+  const PAD = { top:28, right:24, bottom:110 + legExtra, left:62 };
   const pw = W - PAD.left - PAD.right;
   const ph = H - PAD.top  - PAD.bottom;
 
@@ -681,80 +733,71 @@ function drawChart(epoch){
     ctx2d.stroke();
   });
 
-  // Legend — two rows below the Epoch label
-  const legRow1Y = PAD.top + ph + 60;  // modalities row
-  const legRow2Y = PAD.top + ph + 82;  // sm / dm type row
+  // ── Legend, below the Epoch label ──
+  const legRow1Y = PAD.top + ph + 60;
+  ctx2d.font = LEG_FONT;
+  ctx2d.textAlign = 'left';
 
-  // Row 1: three modalities, evenly spaced
-  const slotW = pw / 3;
-  ctx2d.font = '13px "Crimson Pro",Georgia,serif';
-  MODS.forEach((mod, i) => {
-    const cx = PAD.left + slotW * i + slotW / 2;
-    // solid swatch
-    ctx2d.fillStyle = mod.col;
-    ctx2d.fillRect(cx - 44, legRow1Y - 5, 16, 3.5);
-    // dashed swatch
-    ctx2d.strokeStyle = mod.colLight;
+  function legendSwatches(x, y, mod){
+    ctx2d.fillStyle = mod.col;                       // solid: performance
+    ctx2d.fillRect(x, y - 5, 16, 3.5);
+    ctx2d.strokeStyle = mod.colLight;                // dashed: learning speed
     ctx2d.lineWidth = 2;
     ctx2d.setLineDash([5,4]);
-    ctx2d.beginPath(); ctx2d.moveTo(cx - 24, legRow1Y - 3.5); ctx2d.lineTo(cx - 24 + 12, legRow1Y - 3.5); ctx2d.stroke();
+    ctx2d.beginPath(); ctx2d.moveTo(x + 20, y - 3.5); ctx2d.lineTo(x + 32, y - 3.5); ctx2d.stroke();
     ctx2d.setLineDash([]);
-    // label
-    ctx2d.fillStyle = '#3d3d5c';
+  }
+
+  let afterModsY;
+  if(!legStacked){
+    // three modalities side by side, each centred in its third of the plot
+    const slotW = pw / 3;
+    MODS.forEach((mod, i) => {
+      const itemW = LEG_SWATCH_W + ctx2d.measureText(mod.name).width;
+      const x0 = PAD.left + slotW * i + (slotW - itemW) / 2;
+      legendSwatches(x0, legRow1Y, mod);
+      ctx2d.fillStyle = '#3d3d5c';
+      ctx2d.fillText(mod.name, x0 + LEG_SWATCH_W, legRow1Y);
+    });
+    afterModsY = legRow1Y;
+  } else {
+    // narrow screens: one modality per row, block centred
+    const x0 = PAD.left + (pw - legItemW) / 2;
+    MODS.forEach((mod, i) => {
+      const y = legRow1Y + i * LEG_ROW_H;
+      legendSwatches(x0, y, mod);
+      ctx2d.fillStyle = '#3d3d5c';
+      ctx2d.fillText(mod.name, x0 + LEG_SWATCH_W, y);
+    });
+    afterModsY = legRow1Y + (MODS.length - 1) * LEG_ROW_H;
+  }
+
+  // Line style key: two rows, symbol column + description column
+  ctx2d.font = 'italic 12px "Crimson Pro",Georgia,serif';
+  const keyRows = [
+    { sym: 's_m',          desc: '(performance)',    dashed: false },
+    { sym: 'd_m = |∇s_m|', desc: '(learning speed)', dashed: true  },
+  ];
+  const symW  = Math.max(...keyRows.map(r => measureSub(ctx2d, r.sym)));
+  const descW = Math.max(...keyRows.map(r => ctx2d.measureText(r.desc).width));
+  const colGap = 14;
+  const blockW = 16 + 8 + symW + colGap + descW;
+  const kx = PAD.left + (pw - blockW) / 2;
+  keyRows.forEach((r, i) => {
+    const y = afterModsY + 22 + i * 18;
+    if(r.dashed){
+      ctx2d.strokeStyle = '#b0b0c8'; ctx2d.lineWidth = 2; ctx2d.setLineDash([5,4]);
+      ctx2d.beginPath(); ctx2d.moveTo(kx, y - 3.5); ctx2d.lineTo(kx + 16, y - 3.5); ctx2d.stroke();
+      ctx2d.setLineDash([]);
+    } else {
+      ctx2d.fillStyle = '#7a7a9a';
+      ctx2d.fillRect(kx, y - 5, 16, 3);
+    }
+    ctx2d.fillStyle = '#7a7a9a';
     ctx2d.textAlign = 'left';
-    ctx2d.fillText(mod.name, cx - 8, legRow1Y);
+    fillSub(ctx2d, r.sym, kx + 24, y);
+    ctx2d.fillText(r.desc, kx + 24 + symW + colGap, y);
   });
-
-  // ─────────────────────────────
-// Row 2: two centered lines,
-// aligned to same left edge
-// ─────────────────────────────
-
-ctx2d.font = 'italic 12px "Crimson Pro",Georgia,serif';
-ctx2d.fillStyle = '#7a7a9a';
-
-const midX = PAD.left + pw / 2;
-
-// Add spacing below Row 1
-const rowSpacing = 22;   // space between row 1 and row 2
-const lineGap    = 18;   // space between the two row-2 lines
-
-const smText = 'sₘ                       (performance)';
-const dmText = 'dₘ = |∇sₘ|       (learning speed)';
-
-// Measure widths
-const smWidth = ctx2d.measureText(smText).width;
-const dmWidth = ctx2d.measureText(dmText).width;
-
-// Use widest line for alignment
-const maxWidth = Math.max(smWidth, dmWidth);
-
-// Compute common left start (center the block)
-const blockWidth = 16 + 8 + maxWidth;   // swatch + gap + text
-const startX = midX - blockWidth / 2;
-
-// Y positions
-const smY = legRow1Y + rowSpacing;
-const dmY = smY + lineGap;
-
-// ── Line 1 (sₘ) ──
-ctx2d.fillRect(startX, smY - 5, 16, 3);
-
-ctx2d.textAlign = 'left';
-ctx2d.fillText(smText, startX + 24, smY);
-
-// ── Line 2 (dₘ) ──
-ctx2d.strokeStyle = '#b0b0c8';
-ctx2d.lineWidth = 2;
-ctx2d.setLineDash([5,4]);
-ctx2d.beginPath();
-ctx2d.moveTo(startX, dmY - 3.5);
-ctx2d.lineTo(startX + 16, dmY - 3.5);
-ctx2d.stroke();
-ctx2d.setLineDash([]);
-
-ctx2d.fillStyle = '#7a7a9a';
-ctx2d.fillText(dmText, startX + 24, dmY);
 }
 
 // ══════════════════════════════════════════════════════
@@ -770,11 +813,42 @@ const CV=[[0,0,0],[1,0,0],[1,1,0],[0,1,0],[0,0,1],[1,0,1],[1,1,1],[0,1,1]];
 const CE=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
 const CF=[[0,1,2,3],[4,5,6,7],[0,1,5,4],[2,3,7,6],[1,2,6,5],[4,7,3,0]];
 
+
+// Draw text where "_x" marks a subscript character (e.g. "p_1", "|∇s_m|"),
+// so we never rely on Unicode subscript glyphs that many phone fonts lack.
+function subParts(text){
+  const parts=[]; let i=0;
+  while(i<text.length){
+    if(text[i]==='_' && i+1<text.length){ parts.push({t:text[i+1],sub:true}); i+=2; }
+    else { let j=i; while(j<text.length && text[j]!=='_') j++; parts.push({t:text.slice(i,j),sub:false}); i=j; }
+  }
+  return parts;
+}
+function subFont(font){ return font.replace(/(\d+(?:\.\d+)?)px/, (m,n)=>(parseFloat(n)*0.7)+'px'); }
+function measureSub(ctx, text){
+  const font=ctx.font, small=subFont(font); let w=0;
+  for(const p of subParts(text)){ ctx.font=p.sub?small:font; w+=ctx.measureText(p.t).width; }
+  ctx.font=font; return w;
+}
+function fillSub(ctx, text, x, y){
+  const font=ctx.font, small=subFont(font), align=ctx.textAlign;
+  const size=parseFloat((font.match(/(\d+(?:\.\d+)?)px/)||[0,12])[1]);
+  const w=measureSub(ctx,text);
+  let cx = align==='center' ? x-w/2 : align==='right'||align==='end' ? x-w : x;
+  ctx.textAlign='left';
+  for(const p of subParts(text)){
+    ctx.font=p.sub?small:font;
+    ctx.fillText(p.t, cx, y + (p.sub ? size*0.28 : 0));
+    cx+=ctx.measureText(p.t).width;
+  }
+  ctx.font=font; ctx.textAlign=align;
+}
+
 function makeSprite(text, font, fill, cw, ch, sw, sh){
   const c=document.createElement('canvas'); c.width=cw; c.height=ch;
   const x=c.getContext('2d');
   x.font=font; x.fillStyle=fill; x.textAlign='center'; x.textBaseline='middle';
-  x.fillText(text,cw/2,ch/2);
+  fillSub(x,text,cw/2,ch/2);
   const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false}));
   sp.scale.set(sw,sh,1); sp.renderOrder=10; return sp;
 }
@@ -785,12 +859,14 @@ const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
 renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
 const cubeEl = document.getElementById('cubeCanvas');
 
+function cubeH(){ return window.innerWidth<=760 ? 320 : 376; }
 function initRenderer(){
-  const W=Math.max(100, Math.min(cubeEl.offsetWidth||500, 2000)), H=376;
-  renderer.setSize(W,H);
+  const W=Math.max(100, Math.min(cubeEl.offsetWidth||500, 2000)), H=cubeH();
+  renderer.setSize(W,H,false);
   cubeEl.parentNode.insertBefore(renderer.domElement, cubeEl);
   cubeEl.style.display='none';
-  renderer.domElement.style.cssText='display:block;width:100%;height:376px;cursor:grab;';
+  // pan-y: one-finger vertical swipes keep scrolling the page
+  renderer.domElement.style.cssText=`display:block;width:100%;height:${H}px;cursor:grab;touch-action:pan-y;`;
   renderer.domElement.id='threeCanvas';
 }
 
@@ -824,9 +900,9 @@ function buildCubeFrame(){
     })));
   }
   // labels
-  const lp1=axisLabel('p₁'); lp1.position.set(0.5,-0.30,-0.05); scene.add(lp1);
-  const lp2=axisLabel('p₂'); lp2.position.set(1.34,0.5,0.0);    scene.add(lp2);
-  const lp3=axisLabel('p₃'); lp3.position.set(1.26,1.26,0.5);   scene.add(lp3);
+  const lp1=axisLabel('p_1'); lp1.position.set(0.5,-0.30,-0.05); scene.add(lp1);
+  const lp2=axisLabel('p_2'); lp2.position.set(1.34,0.5,0.0);    scene.add(lp2);
+  const lp3=axisLabel('p_3'); lp3.position.set(1.26,1.26,0.5);   scene.add(lp3);
   // ticks
   const tl=0.045;
   const tickMat=new THREE.LineBasicMaterial({color:new THREE.Color(COL_TICK),transparent:true,opacity:0.6});
@@ -961,6 +1037,25 @@ chartCanvas.addEventListener('mousedown', e=>{ draggingChart=true; onChartDrag(e
 window.addEventListener('mousemove', e=>{ if(draggingChart) onChartDrag(e); });
 window.addEventListener('mouseup', ()=>draggingChart=false);
 chartCanvas.style.cursor='ew-resize';
+// touch: horizontal scrub on the chart (vertical swipes still scroll, via touch-action: pan-y)
+// Scrubbing starts only once the gesture is clearly horizontal; a tap also sets the epoch.
+let chartTouch=null;
+chartCanvas.addEventListener('touchstart', e=>{
+  if(e.touches.length!==1){ chartTouch=null; return; }
+  chartTouch={x:e.touches[0].clientX, y:e.touches[0].clientY, scrub:false, moved:false};
+},{passive:true});
+chartCanvas.addEventListener('touchmove', e=>{
+  if(!chartTouch || e.touches.length!==1) return;
+  const t=e.touches[0], dx=Math.abs(t.clientX-chartTouch.x), dy=Math.abs(t.clientY-chartTouch.y);
+  if(dx>6||dy>6) chartTouch.moved=true;
+  if(!chartTouch.scrub && dx>8 && dx>dy) chartTouch.scrub=true;
+  if(chartTouch.scrub) onChartDrag(t);
+},{passive:true});
+chartCanvas.addEventListener('touchend', e=>{
+  if(chartTouch && !chartTouch.moved && e.changedTouches.length) onChartDrag(e.changedTouches[0]);
+  chartTouch=null;
+});
+chartCanvas.addEventListener('touchcancel',()=>chartTouch=null);
 
 function onChartDrag(e){
   const rect = chartCanvas.getBoundingClientRect();
@@ -1018,23 +1113,41 @@ function attach3DEvents(){
     lx3=e.clientX;ly3=e.clientY; updCam();
   });
   el.addEventListener('wheel',e=>{
+    if(!e.ctrlKey) return;   // plain wheel scrolls the page
     e.preventDefault(); resetting=false;
     dist=Math.max(0.8,Math.min(8.0,dist+e.deltaY*0.005)); updCam();
   },{passive:false});
   // touch
+  // One finger: horizontal swipe rotates, vertical swipe scrolls the page.
+  // Two fingers: free rotation + pinch to zoom.
   let lpd=null;
-  el.addEventListener('touchstart',e=>{drag3=true;lx3=e.touches[0].clientX;ly3=e.touches[0].clientY;resetting=false;},{passive:true});
-  el.addEventListener('touchend',()=>{drag3=false;lpd=null;});
+  const mid=t=>[(t[0].clientX+t[1].clientX)/2,(t[0].clientY+t[1].clientY)/2];
+  const pinch=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+  el.addEventListener('touchstart',e=>{
+    resetting=false;
+    if(e.touches.length===1){ drag3=true; lx3=e.touches[0].clientX; ly3=e.touches[0].clientY; }
+    else if(e.touches.length===2){ drag3=false; [lx3,ly3]=mid(e.touches); lpd=pinch(e.touches); }
+  },{passive:true});
+  const endTouch=e=>{
+    if(e.touches.length<2) lpd=null;
+    if(e.touches.length===1){ drag3=true; lx3=e.touches[0].clientX; ly3=e.touches[0].clientY; }
+    if(e.touches.length===0) drag3=false;
+  };
+  el.addEventListener('touchend',endTouch);
+  el.addEventListener('touchcancel',endTouch);
   el.addEventListener('touchmove',e=>{
-    e.preventDefault();
     if(e.touches.length===1&&drag3){
-      ry-=(e.touches[0].clientX-lx3)*0.009; rx+=(e.touches[0].clientY-ly3)*0.009;
-      rx=Math.max(-1.45,Math.min(1.45,rx));
+      ry-=(e.touches[0].clientX-lx3)*0.009;
       lx3=e.touches[0].clientX;ly3=e.touches[0].clientY; updCam();
     } else if(e.touches.length===2){
-      const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
-      if(lpd!=null){dist=Math.max(0.8,Math.min(8.0,dist-(d-lpd)*0.012));updCam();}
-      lpd=d;
+      e.preventDefault();
+      const [mx,my]=mid(e.touches);
+      ry-=(mx-lx3)*0.009; rx+=(my-ly3)*0.009;
+      rx=Math.max(-1.45,Math.min(1.45,rx));
+      lx3=mx; ly3=my;
+      const d=pinch(e.touches);
+      if(lpd!=null) dist=Math.max(0.8,Math.min(8.0,dist-(d-lpd)*0.012));
+      lpd=d; updCam();
     }
   },{passive:false});
 }
@@ -1051,7 +1164,7 @@ chartW = getChartW(); // measure once after layout is stable
 updateAll();
 
 const W3 = renderer.domElement.offsetWidth||500;
-camera.aspect = W3/376; camera.updateProjectionMatrix();
+camera.aspect = W3/cubeH(); camera.updateProjectionMatrix();
 
 (function loop(ts){
   requestAnimationFrame(loop);
@@ -1070,8 +1183,10 @@ camera.aspect = W3/376; camera.updateProjectionMatrix();
 window.addEventListener('resize',()=>{
   chartW = getChartW(); // re-measure from parent on genuine window resize
   const W=Math.max(100, Math.min(renderer.domElement.offsetWidth||500, 2000));
-  renderer.setSize(W,376);
-  camera.aspect=W/376; camera.updateProjectionMatrix();
+  const H=cubeH();
+  renderer.setSize(W,H,false);
+  renderer.domElement.style.height=H+'px';
+  camera.aspect=W/H; camera.updateProjectionMatrix();
   drawChart(currentEpoch);
   reportHeight();
 });
