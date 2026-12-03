@@ -43,10 +43,10 @@ Alongside my research activities, I supervised a few Master's students, reviewed
 
 <div style="margin-top: 1.2rem;"></div>
 
-{% include publication_list.html selected=true %}
+{% include publication_list.html selected=true compact=true %}
 
-<p style="text-align:center; margin-top:-0.75rem;">
-  <a class="btn btn--primary" href="/publications/">See all publications</a>
+<p class="pub-more">
+  <a href="/publications/">See all publications <span class="pub-more__arrow" aria-hidden="true">→</span></a>
 </p>
 
 ## Contact me

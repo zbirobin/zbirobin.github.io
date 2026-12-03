@@ -1,7 +1,8 @@
 {%- comment -%}
-  Renders _data/publications.yml in the feature_row "left" style.
+  Renders _data/publications.yml as publication cards (styles: .pub in main.scss).
   include.selected=true: only entries with selected: n, in that order (home page).
-  include.by_year=true:  a heading per year, and ⭐ on selected entries.
+  include.by_year=true:  a heading per year, and a "Selected" tag on selected entries.
+  include.compact=true:  smaller cards (home page).
 {%- endcomment -%}
 {%- assign pubs = site.data.publications -%}
 {%- if include.selected -%}{%- assign pubs = pubs | where_exp: "p", "p.selected" | sort: "selected" -%}{%- endif -%}
@@ -10,33 +11,30 @@
 {%- if include.by_year %}
 <h2 class="pub-year" id="y{{ group.name }}">{{ group.name }}</h2>
 {%- endif %}
-<div class="feature__wrapper">
+<div class="pub-list{% if include.compact %} pub-list--compact{% endif %}">
 {%- for p in group.items %}
-<div class="feature__item--left">
-<div class="archive__item">
-<div class="archive__item-teaser">
-<img src="{{ p.image | relative_url }}" alt="{{ p.alt | escape }}" loading="lazy" decoding="async">
-</div>
-<div class="archive__item-body">
-<h2 class="archive__item-title">{% if include.by_year and p.selected %}<span class="pub-star" title="Selected publication">⭐</span> {% endif %}{{ p.title }}</h2>
-<div class="archive__item-excerpt">
-<p>{{ p.authors | markdownify | remove: "<p>" | remove: "</p>" | strip }}<br>
-<em>{{ p.venue }}</em>{% if p.award %}, {{ p.award }}{% endif %}<br>
-<span class="tight-links">
+{%- assign main = p.links | where: "type", "webpage" | first | default: p.links.first -%}
+{%- assign main_first = main.url | slice: 0 -%}
+{%- assign main_file = main.url | slice: 0, 8 -%}
+<article class="pub pub--{{ p.kind | default: 'journal' }}">
+<div class="pub__thumb"><img src="{{ p.image | relative_url }}" alt="{{ p.alt | escape }}" loading="lazy" decoding="async"></div>
+<div class="pub__body">
+<div class="pub__tags"><span class="pub__venue">{{ p.venue }}</span>{% if p.award %}<span class="pub__award">{{ p.award }}</span>{% endif %}{% if include.by_year and p.selected %}<span class="pub__selected">⭐ Selected</span>{% endif %}</div>
+<h3 class="pub__title">{% if main_first == "/" and main_file != "/assets/" %}<a href="{{ main.url | relative_url }}">{% else %}<a href="{{ main.url }}" target="_blank" rel="noopener noreferrer">{% endif %}{{ p.title }}</a></h3>
+<p class="pub__authors">{{ p.authors | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+<div class="pub__links">
 {%- for l in p.links -%}
 {%- assign t = site.data.publication_links[l.type] -%}
 {%- assign first = l.url | slice: 0 -%}
 {%- assign is_file = l.url | slice: 0, 8 -%}
-<strong>{{ t.icon }} {% if first == "/" and is_file != "/assets/" %}<a href="{{ l.url | relative_url }}">{% else %}<a href="{{ l.url }}" target="_blank" rel="noopener noreferrer">{% endif %}{{ l.label | default: t.label }}</a></strong>{% unless forloop.last %} &nbsp;·&nbsp; {% endunless %}
+{% if first == "/" and is_file != "/assets/" %}<a class="pub__link" href="{{ l.url | relative_url }}">{% else %}<a class="pub__link" href="{{ l.url }}" target="_blank" rel="noopener noreferrer">{% endif %}<span aria-hidden="true">{{ t.icon }}</span> {{ l.label | default: t.label }}</a>
 {%- endfor -%}
-</span>
+</div>
 {%- if p.note %}
-<span class="pub-note">{{ p.note | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span>
-{%- endif %}</p>
+<p class="pub__note">{{ p.note | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+{%- endif %}
 </div>
-</div>
-</div>
-</div>
+</article>
 {%- endfor %}
 </div>
 {%- endfor %}

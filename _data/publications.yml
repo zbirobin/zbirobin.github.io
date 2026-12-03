@@ -3,8 +3,9 @@
 # entries, by year).
 # Fields:
 #   authors: markdown; bold your own name, \* marks equal contribution
-#   venue:   shown in italics
-#   award:   optional, shown after the venue
+#   kind:    thesis, journal, conference or workshop (sets the color)
+#   venue:   shown as a tag
+#   award:   optional, shown as a tag after the venue
 #   image:   thumbnail (~640px WebP in /assets/images/thumbs/)
 #   links:   type is one of webpage, read, paper, code, data, poster, slides,
 #            video, platform; pages of this site open in the same tab
@@ -12,6 +13,7 @@
 
 - id: thesis
   year: 2026
+  kind: thesis
   title: "Deep Learning for Species Distribution Modeling: From Imperfect and Multimodal Data to Ecological Understanding"
   authors: '**Robin Zbinden**'
   venue: "PhD thesis, EPFL, 2026"
@@ -23,6 +25,7 @@
 
 - id: multi_scale_ei
   year: 2026
+  kind: journal
   title: "Multi-scale neural networks enhance species distribution modelling across predictors and taxonomic groups"
   authors: 'Nina van Tiel, **Robin Zbinden**, Chiara Vanalli, Benjamin Kellenberger, Loïc Pellissier, Devis Tuia'
   venue: "Ecological Informatics, 2026"
@@ -34,6 +37,7 @@
 
 - id: miam
   year: 2026
+  kind: conference
   selected: 1
   title: "MIAM: Modality Imbalance-Aware Masking for Multimodal Ecological Applications"
   authors: '**Robin Zbinden**\*, Wesley Monteith-Finas\*, Gencer Sumbul, Nina van Tiel, Chiara Vanalli, Devis Tuia'
@@ -50,6 +54,7 @@
 
 - id: geofar
   year: 2026
+  kind: conference
   selected: 5
   title: "GeoFAR: Geography-Informed Frequency-Aware Super-Resolution for Climate Data"
   authors: 'Chang Xu, Gencer Sumbul, Li Mi, **Robin Zbinden**, Devis Tuia'
@@ -65,6 +70,7 @@
 
 - id: ciso
   year: 2026
+  kind: journal
   selected: 3
   title: "CISO: Species Distribution Modeling Conditioned on Incomplete Species Observations"
   authors: 'Hager Radi Abdelwahed\*, Mélisande Teng\*, **Robin Zbinden**\*, Laura Pollock, Hugo Larochelle, Devis Tuia, David Rolnick'
@@ -80,6 +86,7 @@
 
 - id: seasonal_monarchs
   year: 2026
+  kind: journal
   title: "Migrating in a warming world: A deep learning approach to predict pan-American seasonal shifts in the monarch butterfly niche"
   authors: 'Chiara Vanalli, **Robin Zbinden**, Nina van Tiel, Devis Tuia'
   venue: "Global Change Biology, 2026"
@@ -93,6 +100,7 @@
 
 - id: masksdm_mee
   year: 2025
+  kind: journal
   selected: 2
   title: "MaskSDM with Shapley values to improve flexibility, robustness and explainability in species distribution modelling"
   authors: '**Robin Zbinden**, Nina van Tiel, Gencer Sumbul, Chiara Vanalli, Benjamin Kellenberger, Devis Tuia'
@@ -107,6 +115,7 @@
 
 - id: multi_scale_eccv
   year: 2024
+  kind: workshop
   title: "Multi-scale and Multimodal Species Distribution Modeling"
   authors: 'Nina van Tiel, **Robin Zbinden**, Emanuele Dalsasso, Benjamin Kellenberger, Loïc Pellissier, Devis Tuia'
   venue: "ECCV 2024 Workshop: Computer Vision for Ecology"
@@ -118,6 +127,7 @@
 
 - id: masksdm_eccv
   year: 2024
+  kind: workshop
   title: "MaskSDM: Adaptive Species Distribution Modeling Through Data Masking"
   authors: '**Robin Zbinden**, Nina van Tiel, Gencer Sumbul, Benjamin Kellenberger, Devis Tuia'
   venue: "ECCV 2024 Workshop: Computer Vision for Ecology"
@@ -129,6 +139,7 @@
 
 - id: pseudo_absences
   year: 2024
+  kind: journal
   selected: 6
   title: "On the selection and effectiveness of pseudo-absences for species distribution modeling with deep learning"
   authors: '**Robin Zbinden**, Nina van Tiel, Benjamin Kellenberger, Lloyd Hughes, Devis Tuia'
@@ -143,6 +154,7 @@
 
 - id: iclr_2024
   year: 2024
+  kind: workshop
   title: "Imbalance-aware Presence-only Loss Function for Species Distribution Modeling"
   authors: '**Robin Zbinden**, Nina van Tiel, Marc Rußwurm, Devis Tuia'
   venue: "ICLR 2024 Workshop: Tackling Climate Change with Machine Learning"
@@ -156,11 +168,12 @@
 
 - id: sh_siren
   year: 2024
+  kind: conference
   selected: 4
   title: "Geographic Location Encoding with Spherical Harmonics and Sinusoidal Representation Networks"
   authors: 'Marc Rußwurm, Konstantin Klemmer, Esther Rolf, **Robin Zbinden**, Devis Tuia'
   venue: "ICLR 2024"
-  award: "✨spotlight (top 5%)✨"
+  award: "✨ Spotlight (top 5%)"
   image: /assets/images/thumbs/sh_siren.webp
   alt: "Globes showing functions learned with spherical harmonics combined with a linear layer or a SIREN network, for 5, 10 and 20 harmonics"
   links:
@@ -172,6 +185,7 @@
 
 - id: camipro
   year: 2024
+  kind: journal
   title: "Measuring and Shaping the Nutritional Environment via Food Sales Logs: Case Studies of Campus-Wide Food Choice and a Call to Action"
   authors: 'Kristina Gligorić, **Robin Zbinden**, Arnaud Chiolero, Emre Kiciman, Ryen W White, Eric Horvitz, Robert West'
   venue: "Frontiers in Nutrition, 2024"
@@ -182,6 +196,7 @@
 
 - id: iclr_2023
   year: 2023
+  kind: workshop
   title: "Exploring the potential of neural networks for Species Distribution Modeling"
   authors: '**Robin Zbinden**\*, Nina van Tiel\*, Benjamin Kellenberger, Lloyd Hughes, Devis Tuia'
   venue: "ICLR 2023 Workshop: Tackling Climate Change with Machine Learning"
@@ -193,6 +208,7 @@
 
 - id: cobra
   year: 2022
+  kind: workshop
   title: "COBRA: Enhancing DNN Latency Prediction with Language Models trained on Source Code"
   authors: '**Robin Zbinden**\*, Lukas Mauch\*, Fabien Cardinaux'
   venue: "ICLR 2022 Workshop: Deep Learning for Code"
@@ -204,6 +220,7 @@
 
 - id: climpact
   year: 2019
+  kind: workshop
   title: "A User Study of Perceived Carbon Footprint"
   authors: 'Victor Kristof, Valentin Quelquejay, **Robin Zbinden**, Lucas Maystre, Matthias Grossglauser, Patrick Thiran'
   venue: "NeurIPS 2019 Workshop: Tackling Climate Change with Machine Learning"
