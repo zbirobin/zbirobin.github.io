@@ -63,23 +63,23 @@ custom_js:
 <div class="is-size-6 publication-authors">
   <span class="author-block stacked">
     <img class="author-avatar" src="/assets/images/bio-photo.jpeg" alt="Robin Zbinden">
-    <a href="/" target="_blank" style="text-decoration:none;">Robin Zbinden,</a>
+    <a href="/" target="_blank" style="text-decoration:none;">Robin Zbinden</a>
   </span>
   <span class="author-block stacked">
     <img class="author-avatar" src="/assets/images/authors/nina.png" alt="Nina van Tiel">
-    <a href="https://scholar.google.com/citations?user=pCOoHuAAAAAJ&hl=en" target="_blank" style="text-decoration:none;">Nina van Tiel,</a>
+    <a href="https://scholar.google.com/citations?user=pCOoHuAAAAAJ&hl=en" target="_blank" style="text-decoration:none;">Nina van Tiel</a>
   </span>
   <span class="author-block stacked">
     <img class="author-avatar" src="/assets/images/authors/gencer.png" alt="Gencer Sumbul">
-    <a href="https://scholar.google.com/citations?user=beJ28JMAAAAJ&hl=tr" target="_blank" style="text-decoration:none;">Gencer Sumbul,</a>
+    <a href="https://scholar.google.com/citations?user=beJ28JMAAAAJ&hl=tr" target="_blank" style="text-decoration:none;">Gencer Sumbul</a>
   </span>
   <span class="author-block stacked">
     <img class="author-avatar" src="/assets/images/authors/chiara.png" alt="Chiara Vanalli">
-    <a href="https://chiaravanalli.weebly.com/" target="_blank" style="text-decoration:none;">Chiara Vanalli,</a>
+    <a href="https://chiaravanalli.weebly.com/" target="_blank" style="text-decoration:none;">Chiara Vanalli</a>
   </span>
   <span class="author-block stacked">
     <img class="author-avatar" src="/assets/images/authors/beni.png" alt="Benjamin Kellenberger">
-    <a href="https://bkellenb.github.io/" target="_blank" style="text-decoration:none;">Benjamin Kellenberger,</a>
+    <a href="https://bkellenb.github.io/" target="_blank" style="text-decoration:none;">Benjamin Kellenberger</a>
   </span>
   <span class="author-block stacked">
     <img class="author-avatar" src="/assets/images/authors/devis.png" alt="Devis Tuia">

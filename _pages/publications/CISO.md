@@ -65,23 +65,23 @@ Species Observations</h2>
 <div class="is-size-7 publication-authors">
   <span class="author-block stacked">
     <img class="author-avatar" src="/assets/images/authors/hager.png" alt="Hager Radi Abdelwahed">
-    <a href="https://hagerrady13.github.io/" target="_blank" style="text-decoration:none;">Hager Radi Abdelwahed*,</a>
+    <a href="https://hagerrady13.github.io/" target="_blank" style="text-decoration:none;">Hager Radi Abdelwahed*</a>
   </span>
   <span class="author-block stacked">
     <img class="author-avatar" src="/assets/images/authors/melisande.png" alt="Mélisande Teng">
-    <a href="https://melisandeteng.github.io/" target="_blank" style="text-decoration:none;">Mélisande Teng*,</a>
+    <a href="https://melisandeteng.github.io/" target="_blank" style="text-decoration:none;">Mélisande Teng*</a>
   </span>
   <span class="author-block stacked">
     <img class="author-avatar" src="/assets/images/bio-photo.jpeg" alt="Robin Zbinden">
-    <a href="/" target="_blank" style="text-decoration:none;">Robin Zbinden*,</a>
+    <a href="/" target="_blank" style="text-decoration:none;">Robin Zbinden*</a>
   </span>
   <span class="author-block stacked">
     <img class="author-avatar" src="/assets/images/authors/laura.png" alt="Laura Pollock">
-    <a href="/" target="_blank" style="text-decoration:none;">Laura Pollock,</a>
+    <a href="/" target="_blank" style="text-decoration:none;">Laura Pollock</a>
   </span>
   <span class="author-block stacked">
     <img class="author-avatar" src="/assets/images/authors/hugo.png" alt="Hugo Larochelle">
-    <a href="/" target="_blank" style="text-decoration:none;">Hugo Larochelle,</a>
+    <a href="/" target="_blank" style="text-decoration:none;">Hugo Larochelle</a>
   </span>
   <span class="author-block stacked">
     <img class="author-avatar" src="/assets/images/authors/devis.png" alt="Devis Tuia">
@@ -89,7 +89,7 @@ Species Observations</h2>
   </span>
   <span class="author-block stacked">
     <img class="author-avatar" src="/assets/images/authors/david.png" alt="David Rolnick">
-    <a href="/" target="_blank" style="text-decoration:none;">David Rolnick,</a>
+    <a href="/" target="_blank" style="text-decoration:none;">David Rolnick</a>
   </span>
   </div>
   <div class="is-size-5 publication-authors" style="margin-top: -2rem;">
