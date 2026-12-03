@@ -85,6 +85,7 @@ custom_js:
   <div class="is-size-5 publication-authors" style="margin-top: -2rem;">
   <span class="author-block"><br>ICLR 2026</span>
   </div>
+  <p class="eql-cntrb" style="margin-top: -1rem;">* Equal contribution</p>
 </div>
 
 <!-- TODO: Replace with your pdf, supplementary, github, etc. -->
