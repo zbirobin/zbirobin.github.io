@@ -1,0 +1,216 @@
+# All publications, newest first. Used by the home page (entries with
+# selected: n, shown in that order) and by the publications page (all
+# entries, by year).
+# Fields:
+#   authors: markdown; bold your own name, \* marks equal contribution
+#   venue:   shown in italics
+#   award:   optional, shown after the venue
+#   image:   thumbnail (~640px WebP in /assets/images/thumbs/)
+#   links:   type is one of webpage, read, paper, code, data, poster, slides,
+#            video, platform; pages of this site open in the same tab
+#   note:    optional markdown line under the links
+
+- id: thesis
+  year: 2026
+  title: "Deep Learning for Species Distribution Modeling: From Imperfect and Multimodal Data to Ecological Understanding"
+  authors: '**Robin Zbinden**'
+  venue: "PhD thesis, EPFL, 2026"
+  image: /assets/thesis/img/introduction/SDMs_intro.svg
+  alt: "Species occurrences and environmental variables are combined by a species distribution model to predict habitat suitability"
+  links:
+    - {type: read, url: /thesis/}
+    - {type: paper, url: "https://infoscience.epfl.ch/entities/publication/47c2182c-e815-464b-ac49-3996c10cf0e3"}
+
+- id: multi_scale_ei
+  year: 2026
+  title: "Multi-scale neural networks enhance species distribution modelling across predictors and taxonomic groups"
+  authors: 'Nina van Tiel, **Robin Zbinden**, Chiara Vanalli, Benjamin Kellenberger, Loïc Pellissier, Devis Tuia'
+  venue: "Ecological Informatics, 2026"
+  image: /assets/images/thumbs/multi_scale_ei.webp
+  alt: "Bioclimatic, soil and remote-sensing rasters of Switzerland with patches of several sizes, fed to unimodal single-scale, unimodal multi-scale and multimodal multi-scale networks"
+  links:
+    - {type: paper, url: "https://www.sciencedirect.com/science/article/pii/S1574954126002050"}
+    - {type: code, url: "https://zenodo.org/records/15745163"}
+
+- id: miam
+  year: 2026
+  selected: 1
+  title: "MIAM: Modality Imbalance-Aware Masking for Multimodal Ecological Applications"
+  authors: '**Robin Zbinden**\*, Wesley Monteith-Finas\*, Gencer Sumbul, Nina van Tiel, Chiara Vanalli, Devis Tuia'
+  venue: "ICLR 2026"
+  image: /assets/images/thumbs/miam.webp
+  alt: "MIAM overview: time series, tabular data and satellite images are tokenized per modality, masked with probabilities that depend on each modality's learning progress, and fused for prediction"
+  links:
+    - {type: webpage, url: /publications/miam/}
+    - {type: paper, url: "https://openreview.net/forum?id=oljjAkgZN4"}
+    - {type: code, url: "https://github.com/zbirobin/MIAM"}
+    - {type: data, url: "https://huggingface.co/zbirobin/MIAM"}
+    - {type: poster, url: /assets/pdf/MIAM/MIAM_ICLR.pdf}
+    - {type: video, url: "https://iclr.cc/virtual/2026/poster/10007377"}
+
+- id: geofar
+  year: 2026
+  selected: 5
+  title: "GeoFAR: Geography-Informed Frequency-Aware Super-Resolution for Climate Data"
+  authors: 'Chang Xu, Gencer Sumbul, Li Mi, **Robin Zbinden**, Devis Tuia'
+  venue: "ICLR 2026"
+  image: /assets/images/thumbs/geofar.webp
+  alt: "GeoFAR architecture: a low-resolution climate map passes through a frequency-aware representation and a geography-informed implicit neural representation to produce a high-resolution map"
+  links:
+    - {type: webpage, url: "https://eceo-epfl.github.io/GeoFAR/"}
+    - {type: paper, url: "https://openreview.net/forum?id=0WHpOekph0"}
+    - {type: code, url: "https://github.com/eceo-epfl/GeoFAR"}
+    - {type: poster, url: /assets/images/geofar/ICLR_GeoFAR_poster.png}
+    - {type: video, url: "https://iclr.cc/virtual/2026/poster/10011930"}
+
+- id: ciso
+  year: 2026
+  selected: 3
+  title: "CISO: Species Distribution Modeling Conditioned on Incomplete Species Observations"
+  authors: 'Hager Radi Abdelwahed\*, Mélisande Teng\*, **Robin Zbinden**\*, Laura Pollock, Hugo Larochelle, Devis Tuia, David Rolnick'
+  venue: "Methods in Ecology and Evolution, 2026"
+  image: /assets/images/thumbs/ciso.webp
+  alt: "CISO takes abiotic variables and partially observed biotic variables (present, absent or unknown species) and predicts the remaining species; evaluated on sPlotOpen, SatBird and SatButterfly"
+  links:
+    - {type: webpage, url: /publications/ciso/}
+    - {type: paper, url: "https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210x.70238"}
+    - {type: code, url: "https://github.com/RolnickLab/CISO-SDM"}
+    - {type: data, url: "https://huggingface.co/cisosdm"}
+    - {type: poster, url: /assets/pdf/CISO/CISO_TIBS2026.pdf}
+
+- id: seasonal_monarchs
+  year: 2026
+  title: "Migrating in a warming world: A deep learning approach to predict pan-American seasonal shifts in the monarch butterfly niche"
+  authors: 'Chiara Vanalli, **Robin Zbinden**, Nina van Tiel, Devis Tuia'
+  venue: "Global Change Biology, 2026"
+  image: /assets/images/thumbs/seasonal_monarchs.webp
+  alt: "Three model variants: M0, one network for all seasons, M1, one network per season, and M2, seasonal networks linked to each other"
+  links:
+    - {type: paper, url: "https://onlinelibrary.wiley.com/doi/10.1111/gcb.70805"}
+    - {type: code, url: "https://figshare.com/s/4f144c56aaa72021d030"}
+    - {type: data, url: "https://figshare.com/s/4f144c56aaa72021d030"}
+    - {type: poster, url: /assets/pdf/monarch/monarch_poster.pdf}
+
+- id: masksdm_mee
+  year: 2025
+  selected: 2
+  title: "MaskSDM with Shapley values to improve flexibility, robustness and explainability in species distribution modelling"
+  authors: '**Robin Zbinden**, Nina van Tiel, Gencer Sumbul, Chiara Vanalli, Benjamin Kellenberger, Devis Tuia'
+  venue: "Methods in Ecology and Evolution, 2025"
+  image: /assets/images/thumbs/masksdm_mee.webp
+  alt: "MaskSDM handles any subset of input variables, giving flexibility to select variables at inference, robustness to missing variables, and explainability through Shapley values"
+  links:
+    - {type: webpage, url: /publications/masksdm/}
+    - {type: paper, url: "https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210x.70200"}
+    - {type: code, url: "https://github.com/zbirobin/MaskSDM-MEE"}
+    - {type: data, url: "https://zenodo.org/records/17314090"}
+
+- id: multi_scale_eccv
+  year: 2024
+  title: "Multi-scale and Multimodal Species Distribution Modeling"
+  authors: 'Nina van Tiel, **Robin Zbinden**, Emanuele Dalsasso, Benjamin Kellenberger, Loïc Pellissier, Devis Tuia'
+  venue: "ECCV 2024 Workshop: Computer Vision for Ecology"
+  image: /assets/images/thumbs/multi_scale_eccv.webp
+  alt: "Three architectures: a single-scale CNN on bioclimatic patches, a multi-scale CNN on patches of several sizes, and a multimodal model adding satellite images"
+  links:
+    - {type: paper, url: "https://link.springer.com/chapter/10.1007/978-3-031-92387-6_10"}
+    - {type: code, url: "https://github.com/ninavantiel/multi_scale_SDMs"}
+
+- id: masksdm_eccv
+  year: 2024
+  title: "MaskSDM: Adaptive Species Distribution Modeling Through Data Masking"
+  authors: '**Robin Zbinden**, Nina van Tiel, Gencer Sumbul, Benjamin Kellenberger, Devis Tuia'
+  venue: "ECCV 2024 Workshop: Computer Vision for Ecology"
+  image: /assets/images/thumbs/masksdm_eccv.webp
+  alt: "MaskSDM training with randomly masked input variables, and inference with any selected subset of variables"
+  links:
+    - {type: paper, url: "https://link.springer.com/chapter/10.1007/978-3-031-92387-6_14"}
+    - {type: poster, url: /assets/pdf/masksdm/ECCV24_vertical.pdf}
+
+- id: pseudo_absences
+  year: 2024
+  selected: 6
+  title: "On the selection and effectiveness of pseudo-absences for species distribution modeling with deep learning"
+  authors: '**Robin Zbinden**, Nina van Tiel, Benjamin Kellenberger, Lloyd Hughes, Devis Tuia'
+  venue: "Ecological Informatics, 2024"
+  image: /assets/images/thumbs/pseudo_absences.webp
+  alt: "A multi-species neural network maps environmental conditions to species predictions, trained on presences with target-group and random background points through a full weighted loss"
+  links:
+    - {type: webpage, url: /publications/pseudo_absences/}
+    - {type: paper, url: "https://www.sciencedirect.com/science/article/pii/S1574954124001651"}
+    - {type: code, url: "https://github.com/eceo-epfl/SDM-full-weighted-loss"}
+  note: 'Evaluated further on GeoLifeCLEF and iNaturalist in our [ICLR 2024 workshop paper](https://www.climatechange.ai/papers/iclr2024/58){:target="_blank" rel="noopener noreferrer"}.'
+
+- id: iclr_2024
+  year: 2024
+  title: "Imbalance-aware Presence-only Loss Function for Species Distribution Modeling"
+  authors: '**Robin Zbinden**, Nina van Tiel, Marc Rußwurm, Devis Tuia'
+  venue: "ICLR 2024 Workshop: Tackling Climate Change with Machine Learning"
+  image: /assets/images/thumbs/iclr_2024.webp
+  alt: "AUC on GeoLifeCLEF by number of presence records per species, for different presence-only losses"
+  links:
+    - {type: paper, url: "https://www.climatechange.ai/papers/iclr2024/58"}
+    - {type: slides, url: "https://s3.us-east-1.amazonaws.com/climate-change-ai/papers/iclr2024/58/slides.pdf"}
+    - {type: poster, url: "https://s3.us-east-1.amazonaws.com/climate-change-ai/papers/iclr2024/58/poster.pdf"}
+    - {type: video, url: "https://www.climatechange.ai/papers/iclr2024/58#recording"}
+
+- id: sh_siren
+  year: 2024
+  selected: 4
+  title: "Geographic Location Encoding with Spherical Harmonics and Sinusoidal Representation Networks"
+  authors: 'Marc Rußwurm, Konstantin Klemmer, Esther Rolf, **Robin Zbinden**, Devis Tuia'
+  venue: "ICLR 2024"
+  award: "✨spotlight (top 5%)✨"
+  image: /assets/images/thumbs/sh_siren.webp
+  alt: "Globes showing functions learned with spherical harmonics combined with a linear layer or a SIREN network, for 5, 10 and 20 harmonics"
+  links:
+    - {type: webpage, url: "https://marcrusswurm.com/locationencoder/"}
+    - {type: paper, url: "https://openreview.net/forum?id=PudduufFLa"}
+    - {type: code, url: "https://github.com/marccoru/locationencoder"}
+    - {type: poster, url: "https://marcrusswurm.com/locationencoder/ICLR_SphericalHarmonics.pdf"}
+    - {type: video, url: "https://www.youtube.com/watch?v=zp0672w0D7g"}
+
+- id: camipro
+  year: 2024
+  title: "Measuring and Shaping the Nutritional Environment via Food Sales Logs: Case Studies of Campus-Wide Food Choice and a Call to Action"
+  authors: 'Kristina Gligorić, **Robin Zbinden**, Arnaud Chiolero, Emre Kiciman, Ryen W White, Eric Horvitz, Robert West'
+  venue: "Frontiers in Nutrition, 2024"
+  image: /assets/images/thumbs/camipro.webp
+  alt: "Number of food transactions on the EPFL campus over the year, from 2012 to 2018, with semesters and breaks shaded"
+  links:
+    - {type: paper, url: "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2024.1231070/full"}
+
+- id: iclr_2023
+  year: 2023
+  title: "Exploring the potential of neural networks for Species Distribution Modeling"
+  authors: '**Robin Zbinden**\*, Nina van Tiel\*, Benjamin Kellenberger, Lloyd Hughes, Devis Tuia'
+  venue: "ICLR 2023 Workshop: Tackling Climate Change with Machine Learning"
+  image: /assets/images/thumbs/iclr_2023.webp
+  alt: "Single-species models as binary classification compared with one multi-species model as multi-label classification, from environmental conditions at a location in Switzerland"
+  links:
+    - {type: paper, url: "https://www.climatechange.ai/papers/iclr2023/46"}
+    - {type: poster, url: /assets/pdf/iclr_2023/ICLR23_poster.pdf}
+
+- id: cobra
+  year: 2022
+  title: "COBRA: Enhancing DNN Latency Prediction with Language Models trained on Source Code"
+  authors: '**Robin Zbinden**\*, Lukas Mauch\*, Fabien Cardinaux'
+  venue: "ICLR 2022 Workshop: Deep Learning for Code"
+  image: /assets/images/thumbs/cobra.webp
+  alt: "DNN source code is split into layers, encoded by a transformer and combined with the network graph in a GCN to predict latency"
+  links:
+    - {type: paper, url: "https://openreview.net/forum?id=BIcg6iub1Z5"}
+    - {type: poster, url: /assets/pdf/COBRA/COBRA_poster.pdf}
+
+- id: climpact
+  year: 2019
+  title: "A User Study of Perceived Carbon Footprint"
+  authors: 'Victor Kristof, Valentin Quelquejay, **Robin Zbinden**, Lucas Maystre, Matthias Grossglauser, Patrick Thiran'
+  venue: "NeurIPS 2019 Workshop: Tackling Climate Change with Machine Learning"
+  image: /assets/images/thumbs/climpact.webp
+  alt: "True versus perceived carbon footprint of everyday actions, such as flights, car trips and diets"
+  links:
+    - {type: paper, url: "https://infoscience.epfl.ch/record/275472"}
+    - {type: slides, url: "https://victorkristof.me/pdf/user-study-of-perceived-carbon-footprint-slides.pdf"}
+    - {type: poster, url: "https://victorkristof.me/pdf/user-study-of-perceived-carbon-footprint-poster.pdf"}
+    - {type: platform, url: "https://climpact.ch/"}

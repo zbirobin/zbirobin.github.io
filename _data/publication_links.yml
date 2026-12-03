@@ -1,0 +1,10 @@
+# Icon and default label for each link type in _data/publications.yml
+webpage:  {icon: "🌐", label: "Webpage"}
+read:     {icon: "📖", label: "Read online"}
+paper:    {icon: "📄", label: "Paper"}
+code:     {icon: "💻", label: "Code"}
+data:     {icon: "💽", label: "Data"}
+poster:   {icon: "🏞️", label: "Poster"}
+slides:   {icon: "📊", label: "Slides"}
+video:    {icon: "🎬", label: "Video"}
+platform: {icon: "🖥️", label: "Platform"}

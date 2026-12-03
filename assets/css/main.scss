@@ -139,3 +139,28 @@ body {
     margin-bottom: 0.75em;
   }
 }
+
+/* Publication lists generated from _data/publications.yml */
+.pub-legend {
+  font-size: 0.8em;
+  color: #6a737d;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.pub-year {
+  margin: 2rem 0 0.75rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid #e5e5e5;
+  font-size: 1.3em;
+}
+
+.pub-note {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.85em;
+  font-style: italic;
+}
+
+.pub-star {
+  font-size: 0.85em;
+}

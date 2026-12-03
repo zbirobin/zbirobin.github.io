@@ -1,0 +1,42 @@
+{%- comment -%}
+  Renders _data/publications.yml in the feature_row "left" style.
+  include.selected=true: only entries with selected: n, in that order (home page).
+  include.by_year=true:  a heading per year, and ⭐ on selected entries.
+{%- endcomment -%}
+{%- assign pubs = site.data.publications -%}
+{%- if include.selected -%}{%- assign pubs = pubs | where_exp: "p", "p.selected" | sort: "selected" -%}{%- endif -%}
+{%- if include.by_year -%}{%- assign groups = pubs | group_by: "year" -%}{%- else -%}{%- assign groups = pubs | group_by: "nogroup" -%}{%- endif -%}
+{%- for group in groups -%}
+{%- if include.by_year %}
+<h2 class="pub-year" id="y{{ group.name }}">{{ group.name }}</h2>
+{%- endif %}
+<div class="feature__wrapper">
+{%- for p in group.items %}
+<div class="feature__item--left">
+<div class="archive__item">
+<div class="archive__item-teaser">
+<img src="{{ p.image | relative_url }}" alt="{{ p.alt | escape }}" loading="lazy" decoding="async">
+</div>
+<div class="archive__item-body">
+<h2 class="archive__item-title">{% if include.by_year and p.selected %}<span class="pub-star" title="Selected publication">⭐</span> {% endif %}{{ p.title }}</h2>
+<div class="archive__item-excerpt">
+<p>{{ p.authors | markdownify | remove: "<p>" | remove: "</p>" | strip }}<br>
+<em>{{ p.venue }}</em>{% if p.award %}, {{ p.award }}{% endif %}<br>
+<span class="tight-links">
+{%- for l in p.links -%}
+{%- assign t = site.data.publication_links[l.type] -%}
+{%- assign first = l.url | slice: 0 -%}
+{%- assign is_file = l.url | slice: 0, 8 -%}
+<strong>{{ t.icon }} {% if first == "/" and is_file != "/assets/" %}<a href="{{ l.url | relative_url }}">{% else %}<a href="{{ l.url }}" target="_blank" rel="noopener noreferrer">{% endif %}{{ l.label | default: t.label }}</a></strong>{% unless forloop.last %} &nbsp;·&nbsp; {% endunless %}
+{%- endfor -%}
+</span>
+{%- if p.note %}
+<span class="pub-note">{{ p.note | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span>
+{%- endif %}</p>
+</div>
+</div>
+</div>
+</div>
+{%- endfor %}
+</div>
+{%- endfor %}
