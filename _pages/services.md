@@ -1,73 +1,88 @@
 ---
-title: "Academic Services"
+title: "Service & Teaching"
 permalink: /services/
-author_profile: True
+author_profile: true
 layout: single
 ---
+{%- comment -%}
+  Content lives in _data/services.yml; styles are the .svc rules in assets/css/main.scss.
+  Markdown links in "detail" fields to other sites get target="_blank" below.
+{%- endcomment -%}
+{%- assign d = site.data.services -%}
+{%- assign ext_from = '<a href="http' -%}
+{%- assign ext_to = '<a target="_blank" rel="noopener noreferrer" href="http' -%}
 
-### Organization
+<h2 class="svc-heading" id="organization">Organization</h2>
+<div class="svc-timeline">
+{%- for o in d.organization %}
+<div class="svc-row">
+<div class="svc-row__date">{{ o.date }}</div>
+<div class="svc-row__body">
+<div class="svc-row__title">{% include link.html url=o.url text=o.name %}<span class="svc-tag svc-tag--role">{{ o.role }}</span></div>
+<p class="svc-row__detail">{{ o.detail }}</p>
+</div>
+</div>
+{%- endfor %}
+</div>
 
-- **[AI + Environment Summit (AIES)](https://ai-environment-summit.com/){:target="_blank"}** — Co-organizer (2025–present) <br/>
-- **[DeepSDM Day 2026](https://eceo-epfl.github.io/deepsdm2026/){:target="_blank"}** — Co-organizer <br/>
+<h2 class="svc-heading" id="talks">Talks &amp; Outreach</h2>
+<div class="svc-timeline">
+{%- for t in d.talks %}
+<div class="svc-row">
+<div class="svc-row__date">{{ t.date }}</div>
+<div class="svc-row__body">
+<div class="svc-row__title">{% if t.url %}{% include link.html url=t.url text=t.name %}{% else %}{{ t.name }}{% endif %}<span class="svc-tag svc-tag--{{ t.type }}">{{ t.label }}</span></div>
+<p class="svc-row__detail">{{ t.detail | markdownify | remove: "<p>" | remove: "</p>" | strip | replace: ext_from, ext_to }}{% if t.place %}<span class="svc-row__place"> · {{ t.place }}</span>{% endif %}</p>
+</div>
+</div>
+{%- endfor %}
+</div>
 
-### Invited Talks
+<h2 class="svc-heading" id="reviewing">Reviewing</h2>
+<div class="svc-review">
+{%- for g in d.reviewing %}
+<div class="svc-review__group">
+<div class="svc-review__label">{{ g.group }}</div>
+<div class="svc-chips">
+{%- for v in g.venues %}
+{%- capture chip %}<strong>{{ v.name }}</strong>{% if v.years %} <span class="svc-chip__years">{{ v.years }}</span>{% endif %}{% endcapture -%}
+{% include link.html url=v.url text=chip class="svc-chip" %}
+{%- endfor %}
+</div>
+</div>
+{%- endfor %}
+</div>
 
-- **[Machine Learning in Biology Summer School 2026](https://ibusummerschool.netlify.app/){:target="_blank"} (university of Bern)** — Invited speaker: *From imperfect and multimodal data to ecological understanding* <br/>
+<h2 class="svc-heading" id="supervision">Student Supervision at EPFL</h2>
+<div class="svc-students">
+{%- for s in d.students %}
+<article class="svc-student">
+<div class="svc-student__head">{% include link.html url=s.url text=s.name class="svc-student__name" %}<span class="svc-student__years">{{ s.years }}</span></div>
+<div class="svc-student__type">{{ s.type }}</div>
+<p class="svc-student__title">{{ s.title }}</p>
+{%- if s.outcomes %}
+<div class="svc-chips">
+{%- for o in s.outcomes %}
+{%- capture label %}{% if o.icon %}<span class="svc-outcome__icon" aria-hidden="true">{{ o.icon }}</span>{% endif %}<span>{{ o.text }}</span>{% endcapture -%}
+{% if o.url %}{% include link.html url=o.url text=label class="svc-outcome" %}{% else %}<span class="svc-outcome">{{ label }}</span>{% endif %}
+{%- endfor %}
+</div>
+{%- endif %}
+</article>
+{%- endfor %}
+</div>
 
-### Reviewer for Conferences and Journals
-
-- **[NeurIPS (2025, 2026)](https://neurips.cc/Conferences/2026){:target="_blank"}**
-- **[ICLR (2026, 2027)](https://iclr.cc/Conferences/2026){:target="_blank"}**
-- **[ICML (2025)](https://icml.cc/Conferences/2025){:target="_blank"}**
-- **[Methods in Ecology and Evolution](https://besjournals.onlinelibrary.wiley.com/journal/2041210x){:target="_blank"}**
-- **[Ecological Informatics](https://www.journals.elsevier.com/ecological-informatics){:target="_blank"}**
-- **[Limnology and Oceanography Letters](https://aslopubs.onlinelibrary.wiley.com/journal/19395590){:target="_blank"}**
-- **[Computer Vision for Ecology Workshop (ECCV 2024, ICCV 2025)](https://cv4e.netlify.app/papers-2025/){:target="_blank"}**
-- **[Climate Change AI Workshop (NeurIPS 2024, ICLR 2025)](https://www.climatechange.ai/events/iclr2025){:target="_blank"}**
-
-### Master’s Student Supervision at EPFL
-
-- **[Yann Savioz](https://www.linkedin.com/in/yann-savioz-404666263/){:target="_blank"}** (2026) <br/> 
-  - Master thesis: Efficient and Interpretable Shapley Value Analysis for Masked Species Distribution Modeling
-   <br/>
-
-- **[Claudia Maiolino](https://www.linkedin.com/in/claudia-maiolino-215a67288/){:target="_blank"}** (2025-2026) <br/> 
-  - Master thesis: Uncertainty Quantification and Explanation in Deep Learning for Species Distribution Modeling
-   <br/>
-
-- **[Wesley Monteith-Finas](https://www.linkedin.com/in/wesley-monteith/){:target="_blank"}** (2025) <br/> 
-  - Semester project + research assistant: An Image is NotWorth 72 Time Steps? Sentinel-2 Imagery in
-Deep, Multi-Modal, Masked Species Distribution Modeling
-   <br/>
-  - [Publication at ICLR 2026](https://openreview.net/forum?id=oljjAkgZN4){:target="_blank"} <br/>
-
-- **[Julie Charlet](https://www.linkedin.com/in/juliecharlet/){:target="_blank"}** (2024-2025) <br/> 
-  - Semester project: Time Series Tokenization Methods for Species Distribution Modelling with Deep Learning
-   <br/>
-  - [Abstract at EGU 2025](https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://meetingorganizer.copernicus.org/EGU25/EGU25-11949.html%3Fpdf&ved=2ahUKEwirnNuFleiSAxU5g_0HHVlECBwQFnoECBsQAQ&usg=AOvVaw1RPGgJRDVDlYSj4O0xLWJ5){:target="_blank"} <br/>
-
-- **[Paul Oliver](https://applicationspub.unil.ch/interpub/noauth/php/Un/UnPers.php?PerNum=1283386&LanCode=37){:target="_blank"}** (2023-2024) <br/> 
-  - Semester project: Species Distribution Modeling with Meta-learning
-   <br/>
-  - Current position: Doctoral student at UNIL (since 2025) <br/>
-
-### Teaching Assistance at EPFL
-*(SA = Student Assistant, TA = Teaching Assistant)*
-
-- **[Machine Learning (CS-433)](https://edu.epfl.ch/coursebook/en/machine-learning-CS-433){:target="_blank"}** <br/>
-Fall 2024 (TA), Fall 2020 (SA)
-
-- **[Introduction to Machine Learning (CS-233)](https://edu.epfl.ch/coursebook/en/introduction-to-machine-learning-CS-233){:target="_blank"}** <br/>
-Spring 2025 (TA), Spring 2024 (TA), Spring 2021 (SA), Spring 2020 (SA), Fall 2019 (SA)
-
-- **[Image Processing for Earth Observation (CS-540)](https://edu.epfl.ch/coursebook/en/image-processing-for-earth-observation-ENV-540){:target="_blank"}** <br/>
-Fall 2026 (TA), Fall 2025 (TA)
-
-- **[Stochastic Models in Communication (COM-300)](https://edu.epfl.ch/coursebook/en/stochastic-models-in-communication-COM-300){:target="_blank"}** <br/>
-Fall 2020 (SA), Fall 2019 (SA)
-
-- **[Information, Calcul, Communication (CS-119)](https://edu.epfl.ch/coursebook/fr/information-calcul-communication-CS-119-H){:target="_blank"}** <br/>
-Fall 2023 (TA), Fall 2022 (TA), Spring 2021 (SA), Fall 2020 (SA), Spring 2020 (SA), Fall 2019 (SA)
-
-- **[Circuits and Systems (EE-204)](https://www.epfl.ch/labs/lions/teaching/past-courses/ee-204-circuits-and-systems-i/){:target="_blank"}** <br/>
-Fall 2018 (SA)
+<h2 class="svc-heading" id="teaching">Teaching Assistance at EPFL</h2>
+<p class="svc-legend"><span class="svc-term svc-term--ta">TA</span> Teaching assistant (PhD) &nbsp;·&nbsp; <span class="svc-term svc-term--sa">SA</span> Student assistant</p>
+<div class="svc-courses">
+{%- for c in d.teaching %}
+<div class="svc-course">
+<div class="svc-course__name">{% include link.html url=c.url text=c.name %} <span class="svc-course__code">{{ c.code }}</span></div>
+<div class="svc-chips">
+{%- for t in c.terms %}
+<span class="svc-term svc-term--{{ t.role | downcase }}">{{ t.term }} · {{ t.role }}</span>
+{%- endfor %}
+</div>
+</div>
+{%- endfor %}
+</div>

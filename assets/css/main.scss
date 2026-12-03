@@ -391,3 +391,261 @@ body {
     .pub a.pub__link { padding: 0.25em 0.65em; font-size: 0.7em; }
   }
 }
+
+/* Service & Teaching page (_pages/services.md, data in _data/services.yml) */
+.page__content h2.svc-heading {
+  margin: 2rem 0 0.9rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid #e5e5e5;
+  font-size: 1.25em;
+}
+
+.page__content h2.svc-heading:first-of-type { margin-top: 0.5rem; }
+
+/* shared small tags and chips */
+.svc-tag,
+.svc-term,
+.svc-outcome {
+  display: inline-block;
+  padding: 0.1em 0.6em;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.svc-tag { margin-left: 0.5rem; vertical-align: 0.15em; }
+.svc-tag--role     { color: #5b35a8; background: #f2ecfc; }
+.svc-tag--talk     { color: #1d5fb4; background: #eaf2fd; }
+.svc-tag--outreach { color: #8a4b00; background: #fdf1e2; }
+
+.svc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+/* timelines: date on the left, entry on the right */
+.svc-timeline {
+  border-left: 2px solid #e5e5e5;
+  margin-left: 0.3rem;
+}
+
+.svc-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0 0 1rem 1.1rem;
+
+  &::before {  /* dot on the line */
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: 0.45em;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid #3a7bd5;
+  }
+
+  &:last-child { padding-bottom: 0.25rem; }
+}
+
+.svc-row__date {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #6a737d;
+  padding-top: 0.1em;
+}
+
+.svc-row__title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+
+  a { text-decoration: none; }
+  a:hover { text-decoration: underline; }
+}
+
+.page__content p.svc-row__detail {
+  margin: 0.15rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #555;
+}
+
+.svc-row__place { color: #6a737d; }
+
+/* reviewing: one line of chips per group */
+.svc-review__group {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+  margin-bottom: 0.7rem;
+}
+
+.svc-review__label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #6a737d;
+  padding-top: 0.3em;
+}
+
+.page__content a.svc-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35em;
+  padding: 0.2em 0.7em;
+  border: 1px solid #e2e2e2;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  color: #333;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+
+  strong { font-weight: 600; }
+
+  &:hover,
+  &:focus-visible {
+    border-color: #3a7bd5;
+    background: #eaf2fd;
+  }
+}
+
+.svc-chip__years { color: #6a737d; font-size: 0.92em; }
+
+/* students: small cards in a responsive grid */
+.svc-students {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.75rem;
+}
+
+.svc-student {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.8rem 0.95rem 0.85rem;
+  border: 1px solid #e8e8e8;
+  border-top: 3px solid #3a7bd5;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.svc-student__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.page__content a.svc-student__name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: none;
+
+  &:hover { color: #1d5fb4; text-decoration: underline; }
+}
+
+.svc-student__years {
+  font-size: 0.75rem;
+  color: #6a737d;
+  white-space: nowrap;
+}
+
+.svc-student__type {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #1d5fb4;
+}
+
+.page__content p.svc-student__title {
+  margin: 0 0 0.25rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #444;
+}
+
+.svc-outcome {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.25em 0.8em 0.25em 0.65em;
+  line-height: 1.3;
+  color: #1b6b37;
+  background: #e7f5ec;
+  white-space: normal;
+}
+
+/* emoji in its own box so tall emoji fonts stay inside the rounded tag */
+.svc-outcome__icon {
+  flex: none;
+  display: inline-block;
+  width: 1.15em;
+  font-size: 1.05em;
+  line-height: 1;
+  text-align: center;
+}
+
+.page__content a.svc-outcome {
+  color: #1b6b37;
+  text-decoration: none;
+
+  &:hover { background: #d3eddc; text-decoration: underline; }
+}
+
+/* teaching: one row per course, semesters as chips */
+.page__content p.svc-legend {
+  margin: -0.25rem 0 0.8rem;
+  font-size: 0.75rem;
+  color: #6a737d;
+}
+
+.svc-courses {
+  display: flex;
+  flex-direction: column;
+}
+
+.svc-course {
+  padding: 0.65rem 0;
+  border-bottom: 1px solid #f0f0f0;
+
+  &:last-child { border-bottom: 0; }
+}
+
+.svc-course__name {
+  margin-bottom: 0.35rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+
+  a { text-decoration: none; }
+  a:hover { text-decoration: underline; }
+}
+
+.svc-course__code {
+  margin-left: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #6a737d;
+}
+
+.svc-term--ta { color: #1d5fb4; background: #eaf2fd; }
+.svc-term--sa { color: #555; background: #f1f1f1; }
+
+@media (max-width: 640px) {
+  .svc-row,
+  .svc-review__group {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+  }
+
+  .svc-review__label { padding-top: 0; }
+  .svc-students { grid-template-columns: minmax(0, 1fr); }
+}

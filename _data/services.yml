@@ -1,0 +1,124 @@
+# Content of the Service & Teaching page (_pages/services.md), newest first.
+# Links starting with / are pages of this site (same tab); others open a new tab.
+
+organization:
+  - date: "2025–present"
+    name: "AI + Environment Summit (AIES)"
+    url: "https://ai-environment-summit.com/"
+    role: "Co-organizer"
+    detail: "Full-day event on AI for the environment, Zürich: Oct 2025, Sep 2026"
+  - date: "Jun 2026"
+    name: "DeepSDM Day 2026"
+    url: "https://eceo-epfl.github.io/deepsdm2026/"
+    role: "Co-organizer"
+    detail: "One-day workshop on deep learning for species distribution modeling, EPFL"
+
+# type: talk or outreach (sets the tag color)
+talks:
+  - date: "Jun 2026"
+    type: talk
+    label: "Invited talk"
+    name: "Machine Learning in Biology Summer School"
+    url: "https://ibusummerschool.netlify.app/"
+    place: "University of Bern"
+    detail: "*From imperfect and multimodal data to ecological understanding*"
+  - date: "Feb 2026"
+    type: outreach
+    label: "Outreach"
+    name: "High school career forums"
+    detail: "My work and career path as an AI engineer, at [Forum Formation](https://www.vs.ch/web/osp/forum) (Sierre) and [Forum Horizon](https://www.forum-horizon.ch/fr/) (UNIL)"
+
+reviewing:
+  - group: "Conferences"
+    venues:
+      - {name: "NeurIPS", years: "2025, 2026", url: "https://neurips.cc/"}
+      - {name: "ICLR", years: "2026, 2027", url: "https://iclr.cc/"}
+      - {name: "ICML", years: "2025", url: "https://icml.cc/"}
+  - group: "Journals"
+    venues:
+      - {name: "Methods in Ecology and Evolution", url: "https://besjournals.onlinelibrary.wiley.com/journal/2041210x"}
+      - {name: "Ecological Informatics", url: "https://www.journals.elsevier.com/ecological-informatics"}
+      - {name: "Limnology and Oceanography Letters", url: "https://aslopubs.onlinelibrary.wiley.com/journal/19395590"}
+  - group: "Workshops"
+    venues:
+      - {name: "Computer Vision for Ecology", years: "ECCV 2024, ICCV 2025", url: "https://cv4e.netlify.app/"}
+      - {name: "Climate Change AI", years: "NeurIPS 2024, ICLR 2025", url: "https://www.climatechange.ai/"}
+
+# outcomes: tags under the project (icon is an emoji), optionally linked
+students:
+  - name: "Yann Savioz"
+    url: "https://www.linkedin.com/in/yann-savioz-404666263/"
+    years: "2026"
+    type: "Master's thesis"
+    title: "Efficient and Interpretable Shapley Value Analysis for Masked Species Distribution Modeling"
+  - name: "Claudia Maiolino"
+    url: "https://www.linkedin.com/in/claudia-maiolino-215a67288/"
+    years: "2025–2026"
+    type: "Master's thesis"
+    title: "Uncertainty Quantification and Explanation in Deep Learning for Species Distribution Modeling"
+  - name: "Wesley Monteith-Finas"
+    url: "https://www.linkedin.com/in/wesley-monteith/"
+    years: "2025"
+    type: "Semester project + research assistant"
+    title: "An Image is Not Worth 72 Time Steps? Sentinel-2 Imagery in Deep, Multi-Modal, Masked Species Distribution Modeling"
+    outcomes:
+      - {icon: "📄", text: "ICLR 2026 paper (co-first author)", url: /publications/miam/}
+  - name: "Julie Charlet"
+    url: "https://www.linkedin.com/in/juliecharlet/"
+    years: "2024–2025"
+    type: "Semester project"
+    title: "Time Series Tokenization Methods for Species Distribution Modelling with Deep Learning"
+    outcomes:
+      - {icon: "📄", text: "EGU 2025 abstract", url: "https://meetingorganizer.copernicus.org/EGU25/EGU25-11949.html"}
+  - name: "Paul Oliver"
+    url: "https://applicationspub.unil.ch/interpub/noauth/php/Un/UnPers.php?PerNum=1283386&LanCode=37"
+    years: "2023–2024"
+    type: "Semester project"
+    title: "Species Distribution Modeling with Meta-learning"
+    outcomes:
+      - {icon: "🎓", text: "PhD student at UNIL since 2025"}
+
+# Courses ordered by most recent semester; role: TA or SA
+teaching:
+  - name: "Image Processing for Earth Observation"
+    code: "ENV-540"
+    url: "https://edu.epfl.ch/coursebook/en/image-processing-for-earth-observation-ENV-540"
+    terms:
+      - {term: "Fall 2026", role: TA}
+      - {term: "Fall 2025", role: TA}
+  - name: "Introduction to Machine Learning"
+    code: "CS-233"
+    url: "https://edu.epfl.ch/coursebook/en/introduction-to-machine-learning-CS-233"
+    terms:
+      - {term: "Spring 2025", role: TA}
+      - {term: "Spring 2024", role: TA}
+      - {term: "Spring 2021", role: SA}
+      - {term: "Spring 2020", role: SA}
+      - {term: "Fall 2019", role: SA}
+  - name: "Machine Learning"
+    code: "CS-433"
+    url: "https://edu.epfl.ch/coursebook/en/machine-learning-CS-433"
+    terms:
+      - {term: "Fall 2024", role: TA}
+      - {term: "Fall 2020", role: SA}
+  - name: "Information, Calcul, Communication"
+    code: "CS-119"
+    url: "https://edu.epfl.ch/coursebook/fr/information-calcul-communication-CS-119-H"
+    terms:
+      - {term: "Fall 2023", role: TA}
+      - {term: "Fall 2022", role: TA}
+      - {term: "Spring 2021", role: SA}
+      - {term: "Fall 2020", role: SA}
+      - {term: "Spring 2020", role: SA}
+      - {term: "Fall 2019", role: SA}
+  - name: "Stochastic Models in Communication"
+    code: "COM-300"
+    url: "https://edu.epfl.ch/coursebook/en/stochastic-models-in-communication-COM-300"
+    terms:
+      - {term: "Fall 2020", role: SA}
+      - {term: "Fall 2019", role: SA}
+  - name: "Circuits and Systems"
+    code: "EE-204"
+    url: "https://www.epfl.ch/labs/lions/teaching/past-courses/ee-204-circuits-and-systems-i/"
+    terms:
+      - {term: "Fall 2018", role: SA}

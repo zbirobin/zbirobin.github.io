@@ -16,7 +16,7 @@ My background is in **AI for ecology and biodiversity monitoring**: during my Ph
 
 Before starting my PhD, I completed a **Master's degree in Data Science** and a **Bachelor's degree in Communication Systems** at EPFL. During my studies, I worked with several research groups, including the [Data Science Lab (DLAB)](https://dlab.epfl.ch/){:target="_blank"} of **Robert West** on analyzing [food consumption](https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2024.1231070/full){:target="_blank"} at EPFL and the [Machine Learning and Optimization Lab (MLO)](https://www.epfl.ch/labs/mlo/){:target="_blank"} of **Martin Jaggi** on [text-to-image generation](https://arxiv.org/abs/2209.10948){:target="_blank"}. I also worked with the INDY Lab of **Patrick Thiran**, where I co-built the first version of [Climpact](https://climpact.ch/){:target="_blank"}, which led to a [publication](https://infoscience.epfl.ch/record/275472){:target="_blank"}. In addition, I interned at **Sony** in Stuttgart, working on [neural architecture search](https://openreview.net/forum?id=BIcg6iub1Z5){:target="_blank"}. 
 
-Alongside my research activities, I supervised a few Master's students, reviewed for several conferences and journals, and served as an assistant for multiple courses (see [Academic Services](/services/)).
+Alongside my research activities, I supervised a few Master's students, reviewed for several conferences and journals, and served as an assistant for multiple courses (see [Service & Teaching](/services/)).
 
 ## News
 

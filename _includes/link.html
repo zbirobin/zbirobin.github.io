@@ -1,0 +1,12 @@
+{%- comment -%}
+  A link that opens pages of this site in the same tab and everything else
+  (external sites, files under /assets/) in a new one.
+  Usage: {% include link.html url=... text=... class=... %}
+{%- endcomment -%}
+{%- assign _first = include.url | slice: 0 -%}
+{%- assign _file = include.url | slice: 0, 8 -%}
+{%- if _first == "/" and _file != "/assets/" -%}
+<a{% if include.class %} class="{{ include.class }}"{% endif %} href="{{ include.url | relative_url }}">{{ include.text }}</a>
+{%- else -%}
+<a{% if include.class %} class="{{ include.class }}"{% endif %} href="{{ include.url }}" target="_blank" rel="noopener noreferrer">{{ include.text }}</a>
+{%- endif -%}
