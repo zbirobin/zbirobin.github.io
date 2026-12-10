@@ -4,6 +4,12 @@
 
 @charset "utf-8";
 
+// Link colour ("deep teal", a darker shade of the muted teal #81b29a);
+// set before the theme so it replaces its defaults.
+$link-color: #467860;          // 5.1:1 on white
+$link-color-hover: #3a6b53;
+$link-color-visited: #467860;  // same as unvisited, so links don't change shade
+
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
 @import "minimal-mistakes"; // main partials
 
