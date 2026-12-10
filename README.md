@@ -28,6 +28,14 @@ gem install bundler jekyll
 > gem install bundler jekyll
 > ```
 >
+> **macOS note:** the preinstalled Ruby (2.6) is too old and its gem folder needs `sudo`. Install a current Ruby with Homebrew and put it first on your PATH (e.g. in `~/.zshrc`):
+>
+> ```bash
+> brew install ruby
+> export PATH="/opt/homebrew/opt/ruby/bin:/opt/homebrew/lib/ruby/gems/4.0.0/bin:$PATH"
+> bundle config set --local path vendor/bundle   # install gems inside the project, no sudo
+> ```
+>
 > On Ruby 2.7, use `gem install jekyll bundler:2.4.22` instead, since newer Bundler versions require Ruby 3.0 or newer. A version manager such as [rbenv](https://github.com/rbenv/rbenv) with a current Ruby avoids both issues.
 
 Verify:

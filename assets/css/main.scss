@@ -158,7 +158,7 @@ body {
 }
 
 .pub-year {
-  margin: 2.25rem 0 0.9rem;
+  margin: 1.75rem 0 0.75rem;
   padding-bottom: 0.35rem;
   border-bottom: 1px solid #e5e5e5;
   font-size: 1.5em;
@@ -173,9 +173,9 @@ body {
 
 .pub {
   /* per-kind colors: accent stripe, tag text and tag background */
-  --pub-accent: #3a7bd5;
-  --pub-tag: #1d5fb4;
-  --pub-tag-bg: #eaf2fd;
+  --pub-accent: #7a7ea8;
+  --pub-tag: #474a6e;
+  --pub-tag-bg: #ecedf4;
   display: grid;
   grid-template-columns: minmax(140px, 240px) minmax(0, 1fr);
   gap: 1.25rem;
@@ -193,10 +193,13 @@ body {
   }
 }
 
-.pub--journal    { --pub-accent: #2e9e55; --pub-tag: #1b6b37; --pub-tag-bg: #e7f5ec; }
-.pub--conference { --pub-accent: #3a7bd5; --pub-tag: #1d5fb4; --pub-tag-bg: #eaf2fd; }
-.pub--workshop   { --pub-accent: #e08a1e; --pub-tag: #8a4b00; --pub-tag-bg: #fdf1e2; }
-.pub--thesis     { --pub-accent: #8a5cd6; --pub-tag: #5b35a8; --pub-tag-bg: #f2ecfc; }
+/* Palette: twilight indigo (lightened to #7a7ea8 for the stripe), muted teal #81b29a, burnt peach #e07a5f,
+   apricot cream #f2cc8f. Tag text is a darker shade of each accent so it stays
+   readable on the light tag background. */
+.pub--conference { --pub-accent: #7a7ea8; --pub-tag: #474a6e; --pub-tag-bg: #ecedf4; }
+.pub--journal    { --pub-accent: #81b29a; --pub-tag: #3a6b53; --pub-tag-bg: #e8f2ec; }
+.pub--workshop   { --pub-accent: #e07a5f; --pub-tag: #a1452c; --pub-tag-bg: #fbe9e3; }
+.pub--thesis     { --pub-accent: #f2cc8f; --pub-tag: #7a5418; --pub-tag-bg: #fcf2e1; }
 .pub--preprint   { --pub-accent: #8c959f; --pub-tag: #424a53; --pub-tag-bg: #eef1f4; }
 
 .pub__thumb {
@@ -228,11 +231,13 @@ body {
 .pub__award,
 .pub__selected {
   display: inline-block;
-  padding: 0.1em 0.6em;
-  border-radius: 999px;
+  max-width: 100%;
+  padding: 0.15em 0.6em;
+  border-radius: 0.9em;  /* a pill on one line, a rounded box when the text wraps */
   font-size: 0.7em;
   font-weight: 600;
-  line-height: 1.6;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .pub__venue    { color: var(--pub-tag); background: var(--pub-tag-bg); }
@@ -289,7 +294,7 @@ body {
   &:hover,
   &:focus-visible {
     border-color: var(--pub-accent);
-    background: var(--pub-tag-bg);
+    background: #fff;
     color: var(--pub-tag);
   }
 }
@@ -316,7 +321,31 @@ body {
   .pub p.pub__authors { font-size: 0.72em; margin-bottom: 0.4rem; }
   .pub__links { gap: 0.3rem; }
   .pub a.pub__link { padding: 0.12em 0.55em; font-size: 0.68em; }
-  .pub p.pub__note { display: none; }  /* details stay on the publications page */
+  .pub p.pub__note { margin-top: 0.35rem; font-size: 0.7em; }
+}
+
+/* medium cards (publications page): between the default and compact sizes */
+.pub-list--medium {
+  gap: 0.875rem;
+
+  .pub {
+    grid-template-columns: minmax(130px, 205px) minmax(0, 1fr);
+    gap: 1.1rem;
+    padding: 0.875rem 1rem 0.875rem 1.1rem;
+  }
+
+  .pub__tags { margin-bottom: 0.3rem; }
+  .pub h3.pub__title { font-size: 1em; margin-bottom: 0.3rem; }
+  .pub p.pub__authors { font-size: 0.75em; margin-bottom: 0.45rem; }
+  .pub__links { gap: 0.32rem; }
+  .pub a.pub__link { padding: 0.16em 0.6em; font-size: 0.7em; }
+}
+
+/* Publications page: keep the profile sidebar but use half of the empty
+   right-hand column the theme reserves for a table of contents. */
+.pubs-page .page {
+  @include breakpoint($large) { padding-right: 100px; }    /* theme: 200px */
+  @include breakpoint($x-large) { padding-right: 150px; }  /* theme: 300px */
 }
 
 /* "See all publications" link under the selected ones (home page) */
@@ -342,10 +371,10 @@ body {
 
   a:hover,
   a:focus-visible {
-    border-color: #3a7bd5;
-    background: #eaf2fd;
-    color: #1d5fb4;
-    box-shadow: 0 4px 12px rgba(58, 123, 213, 0.15);
+    border-color: #7a7ea8;
+    background: #fff;
+    color: #474a6e;
+    box-shadow: 0 4px 12px rgba(122, 126, 168, 0.18);
   }
 
   .pub-more__arrow {
@@ -384,6 +413,13 @@ body {
 }
 
 @media (max-width: 640px) {
+  .pub-list--medium {
+    .pub { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; padding: 0.75rem 0.85rem 0.85rem 0.95rem; }
+    .pub__thumb { max-height: 170px; }
+    .pub__thumb img { max-height: 160px; }
+    .pub a.pub__link { padding: 0.3em 0.7em; font-size: 0.72em; }
+  }
+
   .pub-list--compact {
     .pub { grid-template-columns: minmax(0, 1fr); gap: 0.45rem; padding: 0.7rem 0.8rem 0.75rem 0.9rem; }
     .pub__thumb { max-height: 100px; }

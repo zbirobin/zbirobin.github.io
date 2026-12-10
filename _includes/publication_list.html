@@ -2,7 +2,9 @@
   Renders _data/publications.yml as publication cards (styles: .pub in main.scss).
   include.selected=true: only entries with selected: n, in that order (home page).
   include.by_year=true:  a heading per year, and a "Selected" tag on selected entries.
-  include.compact=true:  smaller cards (home page).
+  include.compact=true:  smaller cards.
+  include.medium=true:   cards between the default and compact sizes.
+  Notes are shown everywhere except in the selected list (home page).
 {%- endcomment -%}
 {%- assign pubs = site.data.publications -%}
 {%- if include.selected -%}{%- assign pubs = pubs | where_exp: "p", "p.selected" | sort: "selected" -%}{%- endif -%}
@@ -11,7 +13,7 @@
 {%- if include.by_year %}
 <h2 class="pub-year" id="y{{ group.name }}">{{ group.name }}</h2>
 {%- endif %}
-<div class="pub-list{% if include.compact %} pub-list--compact{% endif %}">
+<div class="pub-list{% if include.compact %} pub-list--compact{% elsif include.medium %} pub-list--medium{% endif %}">
 {%- for p in group.items %}
 {%- assign main = p.links | where: "type", "webpage" | first | default: p.links.first -%}
 {%- assign main_first = main.url | slice: 0 -%}
@@ -30,7 +32,7 @@
 {% if first == "/" and is_file != "/assets/" %}<a class="pub__link" href="{{ l.url | relative_url }}">{% else %}<a class="pub__link" href="{{ l.url }}" target="_blank" rel="noopener noreferrer">{% endif %}<span aria-hidden="true">{{ t.icon }}</span> {{ l.label | default: t.label }}</a>
 {%- endfor -%}
 </div>
-{%- if p.note %}
+{%- if p.note and include.selected == nil %}
 <p class="pub__note">{{ p.note | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
 {%- endif %}
 </div>
